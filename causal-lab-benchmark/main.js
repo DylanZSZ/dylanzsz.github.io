@@ -1,4 +1,4 @@
-// CausaLab interactive write-up — light interactivity.
+// Causal Lab Benchmark interactive write-up — light interactivity.
 
 (function () {
   // -------- regime / schedule toggle --------
