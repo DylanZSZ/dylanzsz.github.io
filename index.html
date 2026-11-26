@@ -4,74 +4,403 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dylan Zhang — Ph.D. Student @ UIUC · Language-Model Post-Training</title>
-<meta name="description" content="Dylan Zhang is a CS Ph.D. student at UIUC working on the post-training of language models — the data, algorithms, and agents that make models generalize, reason, and discover.">
+<meta name="description" content="Dylan Zhang, CS Ph.D. student at UIUC, studies language-model post-training: the data, algorithms, and agents that make models generalize, reason, and discover.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100b16" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Dylan Zhang — Ph.D. Student @ UIUC">
+<meta property="og:description" content="Post-training of language models: the data, algorithms, and agents that make models generalize, reason, and discover.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160f20'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23f3ede4'%3EDZ%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="home.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  // Progressive enhancement flag + theme restore (runs before first paint).
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('dz-theme'); } catch (e) {}
+    var q = /[?&]theme=(light|dark)\b/.exec(location.search);
+    if (q) t = q[1];
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- ===================== NAV ===================== -->
-<nav class="nav">
+<nav class="nav" id="nav" aria-label="Primary">
   <div class="nav-inner">
-    <a class="nav-brand" href="#top"><span class="dot"></span> Dylan Zhang</a>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">DZ</span>
+      <span class="brand-name">Dylan Zhang</span>
+    </a>
     <div class="nav-links">
+      <a href="#highlights">Highlights</a>
+      <a href="#experience">Experience</a>
       <a href="#vision">Vision</a>
       <a href="#news">News</a>
       <a href="#writing">Writing</a>
       <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
       <a href="#people">People</a>
       <a href="#contact">Contact</a>
     </div>
+    <div class="nav-tools">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-btn-label">Menu</span>
+        <span class="menu-btn-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <span class="nav-progress" aria-hidden="true"></span>
+</nav>
+
+<!-- Mobile menu (JS only; without JS the nav links stay visible in the bar) -->
+<nav class="menu" id="site-menu" aria-label="Site menu">
+  <div class="menu-inner">
+    <ol class="menu-links">
+      <li><a href="#highlights"><span class="menu-n" aria-hidden="true">01</span>Highlights</a></li>
+      <li><a href="#experience"><span class="menu-n" aria-hidden="true">02</span>Experience</a></li>
+      <li><a href="#vision"><span class="menu-n" aria-hidden="true">03</span>Research vision</a></li>
+      <li><a href="#news"><span class="menu-n" aria-hidden="true">04</span>News</a></li>
+      <li><a href="#writing"><span class="menu-n" aria-hidden="true">05</span>Write-ups</a></li>
+      <li><a href="#publications"><span class="menu-n" aria-hidden="true">06</span>Publications</a></li>
+      <li><a href="#people"><span class="menu-n" aria-hidden="true">07</span>People</a></li>
+      <li><a href="#contact"><span class="menu-n" aria-hidden="true">08</span>Contact</a></li>
+    </ol>
+    <p class="menu-foot">
+      <a href="mailto:shizhuo2@illinois.edu">shizhuo2@illinois.edu</a>
+      <span class="menu-badge"><span class="blip" aria-hidden="true"></span> Open to Spring 2027 opportunities</span>
+    </p>
   </div>
 </nav>
 
 <!-- ===================== HERO ===================== -->
 <header id="top" class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-main">
-      <div class="hero-eyebrow">Ph.D. @ UIUC · Language-model post-training</div>
-      <h1 class="hero-title">Teaching language models to <span class="grad">learn, reason,<br/>and discover.</span></h1>
-      <p class="hero-sub">
-        I study what actually makes language models generalize — and turn that understanding into better post-training data, algorithms, and agents that can push past what they were taught.
-      </p>
-      <p class="hero-name">
-        I'm <strong>Dylan Zhang</strong>, a CS Ph.D. student at the University of Illinois Urbana-Champaign 🌽, advised by <strong>Prof. Hao Peng</strong> in the ALTA lab.
-      </p>
-      <p class="hero-name">
-        Previously, I worked on <strong>programming languages, formal verification, and software engineering</strong> with <a href="https://lingming.cs.illinois.edu/" target="_blank" rel="noopener">Lingming Zhang</a>, <a href="https://steven.cs.illinois.edu/" target="_blank" rel="noopener">Steven Xia</a>, and <a href="https://dependenttyp.es/" target="_blank" rel="noopener">Talia Ringer</a>. I also worked on <strong>F*</strong> with <a href="https://gebner.org/" target="_blank" rel="noopener">Gabriel Ebner</a> and <a href="https://www.saikatc.info/" target="_blank" rel="noopener">Saikat Chakraborty</a> in Microsoft's <a href="https://www.microsoft.com/en-us/research/group/research-software-engineering-rise/" target="_blank" rel="noopener">RiSE programming languages team</a>. <a href="#earlier-research">Explore my earlier work ↓</a>
-      </p>
-      <div class="hero-actions">
-        <a class="pill" href="https://scholar.google.com/citations?hl=en&user=bqrq-HUAAAAJ" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</a>
-        <a class="pill-ghost pill" href="https://github.com/DylanZSZ" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-        <a class="pill-ghost pill" href="https://x.com/dylan_works_" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
-        <a class="pill-ghost pill" href="mailto:shizhuo2@illinois.edu"><i class="fa-solid fa-envelope"></i> Email</a>
-      </div>
+  <div class="hero-guides" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="wrap hero-wrap">
+    <div class="dateline">
+      <p class="eyebrow"><span class="nw">Ph.D. @ UIUC</span> <span class="sep" aria-hidden="true">/</span> <span class="nw">Language-model post-training</span></p>
+      <p class="hero-badge"><span class="blip" aria-hidden="true"></span> Open to Spring 2027 opportunities</p>
     </div>
-    <div class="hero-side">
-      <div class="hero-photo">
-        <img src="image_0.png" onerror="this.src='https://ui-avatars.com/api/?name=Dylan+Zhang&background=6024c0&color=fff&size=300&bold=true'" alt="Dylan Zhang">
+
+    <h1 class="hero-title">
+      <span class="w" style="--i:0">Teaching</span> <span class="w" style="--i:1">language</span> <span class="w" style="--i:2">models</span> <span class="w" style="--i:3">to</span>
+      <em><span class="w" style="--i:4">learn,</span> <span class="w" style="--i:5">reason,</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7">discover.</span></em>
+    </h1>
+    <p class="hero-creds" aria-hidden="true">
+      <span><i class="fa-solid fa-star"></i>2× NeurIPS Spotlight</span>
+      <span><i class="cred-now"></i>NVIDIA Intern</span>
+    </p>
+
+    <div class="hero-grid">
+      <figure class="portrait">
+        <div class="portrait-frame">
+          <div class="monogram" aria-hidden="true">
+            <span class="mono-d">D</span><span class="mono-z">Z</span>
+          </div>
+          <img src="headshot-560.jpg" alt="Dylan Zhang" width="511" height="560" fetchpriority="high" onerror="this.parentNode.parentNode.classList.add('no-photo')">
+        </div>
+        <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs><path id="seal-path" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+          <circle class="seal-bg" cx="100" cy="100" r="98"/>
+          <circle class="seal-rule" cx="100" cy="100" r="56"/>
+          <g class="seal-spin"><text><textPath href="#seal-path" textLength="462" lengthAdjust="spacing">Language-model post-training · Ph.D. @ UIUC ·</textPath></text></g>
+          <path class="seal-star" d="M100 76 C102.5 94 106 97.5 124 100 C106 102.5 102.5 106 100 124 C97.5 106 94 102.5 76 100 C94 97.5 97.5 94 100 76Z"/>
+        </svg>
+        <figcaption>
+          <span class="cap-name">Dylan Zhang</span>
+          <span class="cap-role">CS Ph.D. student <span aria-hidden="true">·</span> UIUC<span class="cap-place">Champaign, IL</span></span>
+        </figcaption>
+      </figure>
+
+      <div class="hero-copy">
+        <p class="hero-sub">
+          I study what actually makes language models generalize — and turn that understanding into better post-training data, algorithms, and agents that can push past what they were taught.
+        </p>
+        <p class="hero-name">
+          I'm <strong>Dylan Zhang</strong>, a CS Ph.D. student at the University of Illinois <span class="nw">Urbana-Champaign&nbsp;🌽,</span> advised by <strong>Prof. Hao Peng</strong> in the ALTA lab.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://scholar.google.com/citations?hl=en&amp;user=bqrq-HUAAAAJ" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a>
+          <a class="btn" href="https://github.com/DylanZSZ" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a class="btn" href="https://x.com/dylan_works_" target="_blank" rel="noopener"><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg> Twitter</a>
+          <a class="btn" href="mailto:shizhuo2@illinois.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+        </div>
       </div>
-      <div class="hero-badge"><span class="blip"></span> Open to Spring 2027 opportunities</div>
+
+      <aside class="hero-glance" aria-labelledby="glance-title">
+        <p class="label" id="glance-title">At a glance</p>
+        <dl class="glance">
+          <div class="glance-row">
+            <dt>Now</dt>
+            <dd>
+              <a class="glance-link" href="#xp-industry"><strong>Intern</strong>, NVIDIA</a>
+              <span class="glance-meta">since May 2026</span>
+            </dd>
+          </div>
+          <div class="glance-row glance-row--star">
+            <dt>Recent honour</dt>
+            <dd>
+              <a class="glance-link" href="#highlights"><i class="fa-solid fa-star" aria-hidden="true"></i> <strong>NeurIPS 2026 Spotlight</strong></a>
+              <span class="glance-meta glance-meta--serif">Towards a Universal Causal Reasoner</span>
+            </dd>
+          </div>
+          <div class="glance-row">
+            <dt>Before</dt>
+            <dd>
+              <a class="glance-link" href="#xp-industry"><strong>Student Researcher</strong>, Google</a>
+              <span class="glance-meta"><span class="seplist"><span>Mountain View, CA</span> <span><span class="sep">· </span>May 2025 – Feb 2026</span></span></span>
+              <a class="glance-link glance-link--2" href="#xp-industry"><strong>Research Intern</strong>, Microsoft Research</a>
+              <span class="glance-meta"><span class="seplist"><span>Redmond, WA</span> <span><span class="sep">· </span>2023 &amp; 2024</span></span></span>
+            </dd>
+          </div>
+        </dl>
+        <p class="glance-prev prose">Earlier: programming languages, formal verification, software engineering &amp; <span class="nw">language-model</span> reasoning. <a class="more-link" href="#earlier-research">Explore my earlier work ↓</a></p>
+      </aside>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
+
+<!-- ===================== HIGHLIGHTS ===================== -->
+<section id="highlights" class="section highlights" aria-labelledby="highlights-title">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">01</span><span class="kicker">Highlights</span></div>
+      <h2 class="sec-title" id="highlights-title">Recognition &amp; <em>milestones</em></h2>
+    </header>
+
+    <div class="spread">
+      <article class="feature reveal">
+        <div class="feature-glow" aria-hidden="true"></div>
+        <div class="feature-top">
+          <span class="big-num big-num--xl" aria-hidden="true" data-count="2">2</span>
+          <div class="feature-head">
+            <p class="feature-kicker">Honours</p>
+            <h3 class="feature-title"><span class="sr-only">2 </span>NeurIPS Spotlights</h3>
+            <p class="feature-sub">2025 · 2026</p>
+          </div>
+          <svg class="cg" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="cg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="cg-head"/></marker>
+              <marker id="cg-arrow-hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="cg-head cg-head--hot"/></marker>
+            </defs>
+            <!-- confounders, faint -->
+            <path class="cg-edge cg-edge--faint" d="M39 33 L37 158"/>
+            <path class="cg-edge cg-edge--faint" d="M157 33 L163 140"/>
+            <!-- structure -->
+            <path class="cg-edge" marker-end="url(#cg-arrow)" d="M44 31 L86 93"/>
+            <path class="cg-edge" marker-end="url(#cg-arrow)" d="M152 31 L104 93"/>
+            <path class="cg-edge cg-edge--hot" marker-end="url(#cg-arrow-hot)" d="M89 107 L44 160"/>
+            <path class="cg-edge" marker-end="url(#cg-arrow)" d="M102 106 L156 143"/>
+            <path class="cg-edge cg-edge--hot" marker-end="url(#cg-arrow-hot)" d="M44 175 L91 214"/>
+            <path class="cg-edge" marker-end="url(#cg-arrow)" d="M159 158 L106 213"/>
+            <!-- travelling signals -->
+            <path class="cg-sig" pathLength="1" style="--k:0" d="M40 24 L95 100"/>
+            <path class="cg-sig" pathLength="1" style="--k:1" d="M95 100 L36 168"/>
+            <path class="cg-sig" pathLength="1" style="--k:2" d="M36 168 L100 222"/>
+            <path class="cg-sig cg-sig--b" pathLength="1" style="--k:5" d="M156 24 L95 100"/>
+            <path class="cg-sig cg-sig--b" pathLength="1" style="--k:6" d="M95 100 L164 150"/>
+            <path class="cg-sig cg-sig--b" pathLength="1" style="--k:7" d="M164 150 L100 222"/>
+            <!-- nodes -->
+            <circle class="cg-halo" style="--k:1" cx="95" cy="100" r="9"/>
+            <circle class="cg-halo" style="--k:3" cx="100" cy="222" r="9"/>
+            <circle class="cg-halo" style="--k:6" cx="95" cy="100" r="9"/>
+            <circle class="cg-halo" style="--k:8" cx="100" cy="222" r="9"/>
+            <circle class="cg-node" cx="40" cy="24" r="6"/>
+            <circle class="cg-node" cx="156" cy="24" r="6"/>
+            <circle class="cg-node cg-node--do" cx="95" cy="100" r="8"/>
+            <circle class="cg-ring" cx="95" cy="100" r="15"/>
+            <circle class="cg-node" cx="36" cy="168" r="6"/>
+            <circle class="cg-node" cx="164" cy="150" r="6"/>
+            <circle class="cg-node cg-node--out" cx="100" cy="222" r="7"/>
+            <text class="cg-label" x="118" y="96">do(x)</text>
+          </svg>
+        </div>
+        <ol class="honours">
+          <li class="honour">
+            <span class="honour-year">2026</span>
+            <div class="honour-body">
+              <p class="honour-venue"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2026 · Spotlight</p>
+              <p class="honour-title"><span class="q">Towards a Universal Causal Reasoner</span></p>
+            </div>
+          </li>
+          <li class="honour">
+            <span class="honour-year">2025</span>
+            <div class="honour-body">
+              <p class="honour-venue"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2025 · Spotlight</p>
+              <p class="honour-title"><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener"><span class="q">GRAPE</span><span class="arrow" aria-hidden="true">↗</span></a></p>
+            </div>
+          </li>
+        </ol>
+      </article>
+
+      <div class="stats">
+        <div class="stat reveal" style="--d:1">
+          <span class="big-num" aria-hidden="true" data-count="4">4</span>
+          <p class="stat-label"><span class="sr-only">4 </span>papers accepted at <strong>NeurIPS 2026</strong> &amp; <strong>ICML 2026</strong></p>
+          <p class="stat-note">3 NeurIPS · 1 ICML</p>
+        </div>
+        <div class="stat reveal" style="--d:2">
+          <span class="big-num" aria-hidden="true" data-count="4">4</span>
+          <p class="stat-label"><span class="sr-only">4 </span>industry roles at <strong>NVIDIA</strong>, <strong>Google</strong> &amp; <strong>Microsoft Research</strong></p>
+          <p class="stat-note"><span class="seplist"><span>Intern</span> <span><span class="sep">· </span>Student Researcher</span> <span><span class="sep">· </span>Research Intern ×2</span></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="run reveal">
+      <h3 class="run-head">More from 2026</h3>
+      <ol class="run-list">
+        <li class="run-item">
+          <span class="run-n" aria-hidden="true">01</span>
+          <span class="run-venue">NeurIPS 2026</span>
+          <span class="run-title"><a href="/faulty-memory/">Useful Memories Become Faulty When Continuously Updated by LLMs</a></span>
+          <span class="run-links"><a href="/faulty-memory/">Write-up</a><a href="https://arxiv.org/pdf/2605.12978" target="_blank" rel="noopener">arXiv</a></span>
+        </li>
+        <li class="run-item">
+          <span class="run-n" aria-hidden="true">02</span>
+          <span class="run-venue">NeurIPS 2026 · Evaluations &amp; Datasets Track</span>
+          <span class="run-title">Evaluating Spatiotemporal Reasoning of <span class="nw">Vision-Language</span> Models in Atari Gameplay</span>
+          <span class="run-links"><span class="run-with">with Google DeepMind</span></span>
+        </li>
+        <li class="run-item">
+          <span class="run-n" aria-hidden="true">03</span>
+          <span class="run-venue">ICML 2026</span>
+          <span class="run-title"><a href="https://arxiv.org/pdf/2602.01058" target="_blank" rel="noopener">Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</a></span>
+          <span class="run-links"><a href="https://arxiv.org/pdf/2602.01058" target="_blank" rel="noopener">arXiv</a></span>
+        </li>
+        <li class="run-item">
+          <span class="run-n" aria-hidden="true">04</span>
+          <span class="run-venue">Sep 2026 · Google internship paper</span>
+          <span class="run-title"><a href="https://arxiv.org/pdf/2609.33780" target="_blank" rel="noopener">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</a></span>
+          <span class="run-links"><a href="https://arxiv.org/pdf/2609.33780" target="_blank" rel="noopener">arXiv</a></span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="wrap split">
+    <header class="split-aside sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">02</span><span class="kicker">Experience</span></div>
+      <h2 class="sec-title" id="experience-title">Where I’ve <em>worked</em></h2>
+      <p class="sec-dek">Industry roles, my Ph.D., and earlier work in programming languages, formal verification, software engineering, and <span class="nw">language-model</span> reasoning.</p>
+      <nav class="jump" aria-label="Experience sections">
+        <a href="#xp-industry"><span class="jump-n" aria-hidden="true">a.</span>Industry<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#xp-education"><span class="jump-n" aria-hidden="true">b.</span>Education<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#earlier-research"><span class="jump-n" aria-hidden="true">c.</span>Earlier research<span class="jump-arr" aria-hidden="true">↓</span></a>
+      </nav>
+    </header>
+
+    <div class="split-body">
+      <h3 class="sub reveal" id="xp-industry">Industry</h3>
+      <ol class="ledger">
+        <li class="entry entry--now reveal">
+          <span class="mark mark--type" aria-hidden="true">NV</span>
+          <div class="entry-main">
+            <p class="entry-org">NVIDIA <span class="now-pill">Now</span></p>
+            <p class="entry-role">Intern</p>
+          </div>
+          <div class="entry-meta">
+            <p class="when">May 2026 – Present</p>
+          </div>
+        </li>
+        <li class="entry reveal">
+          <span class="mark" aria-hidden="true"><i class="fa-brands fa-google"></i></span>
+          <div class="entry-main">
+            <p class="entry-org">Google</p>
+            <p class="entry-role">Student Researcher</p>
+          </div>
+          <div class="entry-meta">
+            <p class="when">May 2025 – Feb 2026</p>
+            <p class="where"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Mountain View, CA</p>
+          </div>
+        </li>
+        <li class="entry reveal">
+          <span class="mark" aria-hidden="true"><i class="fa-brands fa-microsoft"></i></span>
+          <div class="entry-main">
+            <p class="entry-org">Microsoft Research</p>
+            <p class="entry-role">Research Intern</p>
+          </div>
+          <div class="entry-meta">
+            <p class="when">May 2024 – Aug 2024</p>
+            <p class="when">May 2023 – Aug 2023</p>
+            <p class="where"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Redmond, WA</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="sub reveal" id="xp-education">Education</h3>
+      <ol class="ledger">
+        <li class="entry reveal">
+          <span class="mark" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+          <div class="entry-main">
+            <p class="entry-org">University of Illinois <span class="nw">Urbana-Champaign</span></p>
+            <p class="entry-role">Ph.D. in Computer Science <span class="entry-aside">· Advisor: Prof. Hao Peng (ALTA)</span></p>
+          </div>
+          <div class="entry-meta">
+            <p class="when">2022 – Present</p>
+            <p class="where">🌽&nbsp;Champaign, IL</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 id="earlier-research" class="sub reveal">Earlier research</h3>
+      <p class="earlier-lede prose reveal">
+        Previously, I worked on <strong>programming languages, formal verification, and software engineering</strong> with <a href="https://lingming.cs.illinois.edu/" target="_blank" rel="noopener">Lingming Zhang</a>, <a href="https://steven.cs.illinois.edu/" target="_blank" rel="noopener">Steven Xia</a>, and <a href="https://dependenttyp.es/" target="_blank" rel="noopener">Talia Ringer</a>. I also worked on <strong>F*</strong> with <a href="https://gebner.org/" target="_blank" rel="noopener">Gabriel Ebner</a> and <a href="https://www.saikatc.info/" target="_blank" rel="noopener">Saikat Chakraborty</a> in Microsoft's <a href="https://www.microsoft.com/en-us/research/group/research-software-engineering-rise/" target="_blank" rel="noopener">RiSE programming languages team</a>.
+      </p>
+      <ol class="earlier prose">
+        <li class="reveal">
+          <strong><span class="earlier-when">2021–2022 ·</span> Worked with Zeqi Lin and Weizhu Chen.</strong> Together we coauthored <a href="#pubs-2023">Making Large Language Models Better Reasoners with <span class="nw">Step-Aware</span> Verifier</a> (2023).
+        </li>
+        <li class="reveal">
+          <strong>Software testing.</strong> I coauthored <a href="https://lingming.cs.illinois.edu/publications/icse2024b.pdf" target="_blank" rel="noopener">FuzzGPT</a> (ICSE 2024), which uses LLMs to generate unusual programs that uncover bugs in PyTorch and TensorFlow, with Lingming Zhang, Steven Xia, and collaborators.
+        </li>
+        <li class="reveal">
+          <strong>Proof automation.</strong> My work with Talia Ringer and collaborators includes <a href="https://www.alexsanchezstern.com/papers/qed-cartographer-icse2025-extended.pdf" target="_blank" rel="noopener">QEDCartographer</a> (ICSE 2025), which uses reward-free reinforcement learning to guide Coq proof search; <a href="https://conf.researchr.org/details/icse-2023/icse-2023-demonstrations/21/Proofster-Automated-Formal-Verification" target="_blank" rel="noopener">Proofster</a> (ICSE 2023 Demonstrations), a web interface for automated proof synthesis; and <a href="https://arxiv.org/abs/2305.04369" target="_blank" rel="noopener">Getting More out of Large Language Models for Proofs</a> (AITP 2023), studying failures of common prompting methods for theorem proving.
+        </li>
+        <li class="reveal">
+          <strong>Learning structural recursion.</strong> In <a href="https://arxiv.org/abs/2401.12947" target="_blank" rel="noopener"><span class="nw">Transformer-Based</span> Models Are Not Yet Perfect At Learning to Emulate Structural Recursion</a> (TMLR 2024), we studied whether transformers learn recursive computations, finding shortcut behavior and failures on underrepresented cases.
+        </li>
+        <li class="reveal">
+          <strong>Proof-oriented programming in&nbsp;F*.</strong> With Justin Wang and Tianran Sun, I developed <a href="https://arxiv.org/abs/2502.11901" target="_blank" rel="noopener">PoPilot</a> (2025 preprint), using synthetic training data to improve proof generation and repair at both function and repository level.
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <!-- ===================== RESEARCH VISION ===================== -->
-<section id="vision" class="section section-dark">
-  <div class="wrap fade">
-    <div class="kicker">Research vision</div>
-    <p class="vision-lede">
-      I want language models that don't just <strong>recall</strong> what we know, but help <span class="em">discover what we don't.</span>
-    </p>
-    <div class="vision-body">
+<section id="vision" class="section vision" aria-labelledby="vision-title">
+  <div class="vision-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">03</span><h2 class="kicker" id="vision-title">Research vision</h2></div>
+    </header>
+
+    <div class="vision-lede-wrap reveal">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p class="vision-lede">
+        I want language models that don't just <strong>recall</strong> what we know, but help <span class="em">discover what we don't.</span>
+      </p>
+    </div>
+
+    <div class="vision-body reveal">
       <p>
         My research is on the <strong>post-training</strong> of language models — the data and algorithms that turn a pretrained model into a capable, reliable reasoner and agent. I work from a data-centric view: much of what looks like a modeling problem is really a question of <em>which</em> experience a model learns from, and <em>how</em>.
       </p>
@@ -83,182 +412,243 @@
       </p>
     </div>
 
-    <div class="pillars">
-      <div class="pillar">
-        <div class="p-ico"><i class="fa-solid fa-database"></i></div>
+    <ol class="pillars">
+      <li class="pillar reveal" style="--d:0">
+        <span class="pillar-n" aria-hidden="true">i.</span>
+        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-database"></i></div>
         <h3>Post-training data &amp; algorithms</h3>
         <p>What data and objectives actually make models generalize — instruction diversity, SFT-for-RL, data selection &amp; reweighting.</p>
-      </div>
-      <div class="pillar">
-        <div class="p-ico"><i class="fa-solid fa-bolt"></i></div>
+      </li>
+      <li class="pillar reveal" style="--d:1">
+        <span class="pillar-n" aria-hidden="true">ii.</span>
+        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
         <h3>RL &amp; reasoning</h3>
         <p>Offline-to-online reinforcement learning and incentivizing proactive, verifiable reasoning behaviors.</p>
-      </div>
-      <div class="pillar">
-        <div class="p-ico"><i class="fa-solid fa-robot"></i></div>
+      </li>
+      <li class="pillar reveal" style="--d:2">
+        <span class="pillar-n" aria-hidden="true">iii.</span>
+        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
         <h3>Self-improving agents</h3>
         <p>How agents learn from their own experience — and the failure modes when memory is continually rewritten.</p>
-      </div>
-      <div class="pillar">
-        <div class="p-ico"><i class="fa-solid fa-flask-vial"></i></div>
+      </li>
+      <li class="pillar reveal" style="--d:3">
+        <span class="pillar-n" aria-hidden="true">iv.</span>
+        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-flask-vial"></i></div>
         <h3>AI for scientific discovery</h3>
         <p>Agents that experiment, form hypotheses, and recover mechanisms — a step toward AI scientists.</p>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ===================== NEWS ===================== -->
-<section id="news" class="section">
-  <div class="wrap fade">
-    <div class="kicker">Recent news</div>
-    <h2 class="h-lg">What's new</h2>
-    <div class="timeline">
-      <div class="tl-item hot">
-        <div class="tl-date">Sep 2026</div>
-        <div class="tl-body">
+<section id="news" class="section" aria-labelledby="news-title">
+  <div class="wrap split">
+    <header class="split-aside sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">04</span><span class="kicker">Recent news</span></div>
+      <h2 class="sec-title" id="news-title">What’s <em>new</em></h2>
+      <div class="news-filter" role="group" aria-label="Filter news" hidden>
+        <button type="button" class="nf-btn" data-filter="all" aria-pressed="true">All <span class="nf-n"></span></button>
+        <button type="button" class="nf-btn" data-filter="paper" aria-pressed="false">Papers <span class="nf-n"></span></button>
+        <button type="button" class="nf-btn" data-filter="writing" aria-pressed="false">Writing <span class="nf-n"></span></button>
+        <button type="button" class="nf-btn" data-filter="career" aria-pressed="false">Career <span class="nf-n"></span></button>
+      </div>
+      <p class="nf-status sr-only" role="status" aria-live="polite"></p>
+    </header>
+
+    <ol class="news split-body prose">
+      <li class="news-item is-hot reveal" data-cat="paper">
+        <time class="news-date" datetime="2026-09">Sep 2026</time>
+        <div class="news-body">
           <span class="tag tag-blue">New paper · Google internship</span>
-          Released my <strong>Google internship project</strong>: <a href="https://arxiv.org/pdf/2609.33780" target="_blank" rel="noopener">Selecting Diverse SFT Traces Improves Post-RL Generalization</a>.
+          <p>Released my <strong>Google internship project</strong>: <a href="https://arxiv.org/pdf/2609.33780" target="_blank" rel="noopener">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</a>.</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Sep 2026</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="paper">
+        <time class="news-date" datetime="2026-09">Sep 2026</time>
+        <div class="news-body">
           <span class="tag tag-rose">NeurIPS 2026 Spotlight</span>
-          <strong>Towards a Universal Causal Reasoner</strong> was accepted to NeurIPS 2026 as a <strong>Spotlight</strong>! 🎉
+          <p><strong>Towards a Universal Causal Reasoner</strong> was accepted to NeurIPS 2026 as a <strong>Spotlight</strong>!&nbsp;🎉</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Sep 2026</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="paper">
+        <time class="news-date" datetime="2026-09">Sep 2026</time>
+        <div class="news-body">
           <span class="tag tag-blue">NeurIPS 2026</span>
-          <a href="/faulty-memory/">Useful Memories Become Faulty When Continuously Updated by LLMs</a> was accepted to NeurIPS 2026! 🎉
+          <p><a href="/faulty-memory/">Useful Memories Become Faulty When Continuously Updated by LLMs</a> was accepted to NeurIPS 2026!&nbsp;🎉</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Sep 2026</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="paper">
+        <time class="news-date" datetime="2026-09">Sep 2026</time>
+        <div class="news-body">
           <span class="tag tag-violet">NeurIPS 2026 · Evaluations &amp; Datasets</span>
-          <strong>Evaluating Spatiotemporal Reasoning of Vision-Language Models in Atari Gameplay</strong>, with <strong>Google DeepMind</strong>, was accepted to the NeurIPS 2026 <strong>Evaluations &amp; Datasets Track</strong>! 🎉
+          <p><strong>Evaluating Spatiotemporal Reasoning of <span class="nw">Vision-Language</span> Models in Atari Gameplay</strong>, with <strong>Google DeepMind</strong>, was accepted to the NeurIPS 2026 <strong>Evaluations &amp; Datasets Track</strong>!&nbsp;🎉</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Sep 2026</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="writing">
+        <time class="news-date" datetime="2026-09">Sep 2026</time>
+        <div class="news-body">
           <span class="tag tag-violet">New · Research notes</span>
-          <a href="/olive/">OLIVE: Online Intervention</a> improves reasoning and agent training by learning from teacher continuations of the student’s own attempts.
+          <p><a href="/olive/">OLIVE: Online Intervention</a> improves reasoning and agent training by learning from teacher continuations of the student’s own attempts.</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Aug 2026</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="writing">
+        <time class="news-date" datetime="2026-08">Aug 2026</time>
+        <div class="news-body">
           <span class="tag tag-violet">New · Position piece</span>
-          New essay: <a href="/measurement-bottleneck/">Measurement Is the Bottleneck of Auto-Research</a> — after 8,298 trained candidates, why the frontier of autoresearch is the frontier of cheap, trustworthy evaluation.
+          <p>New essay: <a href="/measurement-bottleneck/">Measurement Is the Bottleneck of <span class="nw">Auto-Research</span></a> — after 8,298 trained candidates, why the frontier of autoresearch is the frontier of cheap, trustworthy evaluation.</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Jun 2026</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="writing">
+        <time class="news-date" datetime="2026-06">Jun 2026</time>
+        <div class="news-body">
           <span class="tag tag-violet">Writing</span>
-          New interactive write-up: <a href="/causal-lab-benchmark/">Causal Lab Benchmark — Can LLM Agents Discover Causal Mechanisms by Experiment?</a> Putting agents in a synthetic lab to see whether they can intervene, observe, and revise like scientists.
+          <p>New interactive write-up: <a href="/causal-lab-benchmark/">Causal Lab Benchmark — Can LLM Agents Discover Causal Mechanisms by Experiment?</a> Putting agents in a synthetic lab to see whether they can intervene, observe, and revise like scientists.</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">May 2026</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="career">
+        <time class="news-date" datetime="2026-05">May 2026</time>
+        <div class="news-body">
+          <p>Started my internship at <strong>NVIDIA</strong>.</p>
+        </div>
+      </li>
+      <li class="news-item reveal" data-cat="writing">
+        <time class="news-date" datetime="2026-05">May 2026</time>
+        <div class="news-body">
           <span class="tag tag-blue">Writing</span>
-          New interactive write-up: <a href="/faulty-memory/">Useful Memories Become Faulty When Continuously Updated by LLMs</a> — why agents that compress experience into text can end up worse than no memory at all.
+          <p>New interactive write-up: <a href="/faulty-memory/">Useful Memories Become Faulty When Continuously Updated by LLMs</a> — why agents that compress experience into text can end up worse than no memory at all.</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Feb 2026</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="paper">
+        <time class="news-date" datetime="2026-02">Feb 2026</time>
+        <div class="news-body">
           <span class="tag tag-amber">ICML 2026</span>
-          <a href="https://arxiv.org/pdf/2602.01058" target="_blank" rel="noopener">Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</a> was accepted to ICML 2026! 🎉
+          <p><a href="https://arxiv.org/pdf/2602.01058" target="_blank" rel="noopener">Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</a> was accepted to ICML 2026!&nbsp;🎉</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Sep 2025</div>
-        <div class="tl-body">
+      </li>
+      <li class="news-item reveal" data-cat="paper">
+        <time class="news-date" datetime="2025-09">Sep 2025</time>
+        <div class="news-body">
           <span class="tag tag-rose">NeurIPS 2025 Spotlight</span>
-          <a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a> was accepted to NeurIPS 2025 as a <strong>Spotlight</strong>! 🎉
+          <p><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a> was accepted to NeurIPS 2025 as a <strong>Spotlight</strong>!&nbsp;🎉</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">May 2025</div>
-        <div class="tl-body">
-          Started my Student Researcher journey with <strong>Google</strong>. 🚀
+      </li>
+      <li class="news-item reveal" data-cat="career">
+        <time class="news-date" datetime="2025-05">May 2025</time>
+        <div class="news-body">
+          <p>Started my Student Researcher journey with <strong>Google</strong>.&nbsp;🚀</p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ===================== WRITING ===================== -->
-<section id="writing" class="section section-tint">
-  <div class="wrap fade">
-    <div class="kicker">Research notes &amp; interactive write-ups</div>
-    <h2 class="h-lg">Read my research, the fun way</h2>
-    <p style="color: var(--ink-quiet); margin: -.4em 0 1.8em; font-size: 1.05rem;">Visual, scrollable research stories and field notes — built to be read in about ten minutes.</p>
-    <div class="cards2">
-      <a class="card" href="/olive/">
-        <span class="glow"></span>
-        <div class="card-rel">
-          <div class="card-head">
-            <div class="card-ico"><i class="fa-solid fa-seedling"></i></div>
-            <span class="tag tag-violet">Post-training · Research notes</span>
-          </div>
-          <h3>OLIVE: Online Intervention</h3>
-          <p style="margin-top:8px;">We found online intervention pretty useful: let the student try, have a teacher continue, and learn from what comes next. Gains in reasoning and agent training, with larger-scale experiments next.</p>
-          <span class="card-link">Read the blog <span class="arr">→</span></span>
+<section id="writing" class="section writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <header class="sec-head sec-head--wide reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">05</span><span class="kicker">Research notes &amp; interactive write-ups</span></div>
+      <div class="sec-head-row">
+        <h2 class="sec-title" id="writing-title">Read my research, <em>the fun way</em></h2>
+        <p class="sec-dek">Visual, scrollable research stories and field notes — built to be read in about ten minutes.</p>
+      </div>
+    </header>
+
+    <div class="stories">
+      <a class="story story--feature reveal" aria-labelledby="wu-1-t wu-1-c" aria-describedby="wu-1-d" href="/olive/">
+        <div class="story-art">
+          <svg class="art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs><pattern id="pa1" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="a-dot"/></pattern></defs>
+          <rect width="400" height="400" fill="url(#pa1)"/>
+          <path class="a-faint" d="M168 214 C 214 222, 250 252, 290 272 S 352 296, 402 300" stroke-dasharray="2 6"/>
+          <path class="a-line" d="M-2 252 C 56 248, 116 226, 168 214" stroke-dasharray="5 5"/>
+          <path class="a-accent a-draw" pathLength="1" d="M168 214 C 214 204, 238 170, 280 150 S 352 124, 402 118"/>
+          <circle class="a-ring" cx="168" cy="214" r="17"/>
+          <circle class="a-ring a-ring--accent" cx="168" cy="214" r="30"/>
+          <circle class="a-node a-node--accent" cx="168" cy="214" r="5.5"/>
+          <circle class="a-node" cx="280" cy="150" r="3.5"/>
+          <circle class="a-node" cx="290" cy="272" r="3"/>
+          <text x="64" y="276">student tries</text>
+          <text x="176" y="122">teacher continues</text>
+          <text x="290" y="300" class="a-faint-t">drift</text>
+          </svg>
+          <span class="story-ico" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
+        </div>
+        <div class="story-body">
+          <p class="story-meta"><span class="story-no" aria-hidden="true">No. 01</span><span class="tag tag-violet">Post-training · Research notes</span></p>
+          <h3 id="wu-1-t">OLIVE: Online Intervention</h3>
+          <p id="wu-1-d">We found online intervention pretty useful: let the student try, have a teacher continue, and learn from what comes next. Gains in reasoning and agent training, with larger-scale experiments next.</p>
+          <span class="story-link"><span class="story-link-text" id="wu-1-c">Read the blog</span> <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </a>
-      <a class="card" href="/measurement-bottleneck/">
-        <span class="glow"></span>
-        <div class="card-rel">
-          <div class="card-head">
-            <div class="card-ico"><i class="fa-solid fa-ruler-combined"></i></div>
-            <span class="tag tag-violet">Auto-research · Position</span>
-          </div>
-          <h3>Measurement Is the Bottleneck of Auto-Research</h3>
-          <p style="margin-top:8px;">We trained 8,298 candidate objectives. The hard part was not generating ideas, but finding a cheap, repeatable proxy that predicted which ideas would survive at scale.</p>
-          <span class="card-link">Read essay <span class="arr">→</span></span>
+      <a class="story reveal" aria-labelledby="wu-2-t wu-2-c" aria-describedby="wu-2-d" style="--d:1" href="/measurement-bottleneck/">
+        <div class="story-art">
+          <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <line class="a-line" x1="0" y1="196.5" x2="400" y2="196.5"/>
+          <path class="a-line" d="M0.5 196v14 M10.5 196v7 M20.5 196v7 M30.5 196v7 M40.5 196v7 M50.5 196v14 M60.5 196v7 M70.5 196v7 M80.5 196v7 M90.5 196v7 M100.5 196v14 M110.5 196v7 M120.5 196v7 M130.5 196v7 M140.5 196v7 M150.5 196v14 M160.5 196v7 M170.5 196v7 M180.5 196v7 M190.5 196v7 M200.5 196v14 M210.5 196v7 M220.5 196v7 M230.5 196v7 M240.5 196v7 M250.5 196v14 M260.5 196v7 M270.5 196v7 M280.5 196v7 M290.5 196v7 M300.5 196v14 M310.5 196v7 M320.5 196v7 M330.5 196v7 M340.5 196v7 M350.5 196v14 M360.5 196v7 M370.5 196v7 M380.5 196v7 M390.5 196v7 M400.5 196v14"/>
+          <line class="a-accent a-draw" pathLength="1" x1="296" y1="20" x2="296" y2="190" />
+          <path class="a-pts" d="M135.9 152.1h0M213.1 139.9h0M39.1 132.8h0M43.4 155.6h0M172.5 123.1h0M246.4 109.1h0M228.1 118.4h0M330.5 109.3h0M70.5 170h0M83.8 103.8h0M250.6 133.6h0M39.7 167h0M265.7 136h0M183 99.6h0M307.2 110.9h0M209.2 92h0M283.5 102h0M170.2 140.6h0M73.3 114.1h0M296.3 103.6h0M336.7 120.3h0M229.1 165.4h0M323.7 152.9h0M40.1 156.6h0M253.6 112h0M158.4 163.1h0M26.2 159h0M39.5 150.8h0M65.1 170h0M47.3 123.9h0M218 104.3h0M119.3 170h0M148.6 126.3h0M82.1 160.2h0M102.9 170h0M19.5 170h0M152.4 98.2h0M205.6 145.3h0M264.1 78.5h0M336.3 137.6h0M160.8 106.7h0M40.7 137.9h0M94 158.7h0M18.1 159.7h0M54.9 100.6h0M241.5 115.3h0M109.8 160.4h0M327 97h0M187.6 123.4h0M142.7 136.9h0M210.3 120.4h0M215.7 170h0M332.3 122.2h0M113 124h0M211.9 86h0M138 112.2h0M328.4 170h0M315.9 105.4h0M147.4 107.3h0M28.2 168.7h0M98.2 160.5h0M89.6 170h0M323.9 154.5h0M255.7 84.3h0M349.2 81.9h0M291.1 92.5h0M139 97h0M371.7 159.1h0M281.8 75.1h0M64.2 114.2h0M71.2 170h0M374.8 121.7h0M65.7 128.3h0M371.4 168.9h0M175.9 149.2h0M318.7 110.5h0M105.6 126.2h0M112.4 105.1h0M146.8 94.9h0M230.3 170h0M200.6 100.8h0"/><path class="a-pts a-pts--hit" d="M319.7 37.1h0M366.2 55h0M359.1 75h0"/>
+          <text x="286" y="34" text-anchor="end">proxy</text>
+          <text x="18" y="228">8,298 candidates</text>
+          </svg>
+          <span class="story-ico" aria-hidden="true"><i class="fa-solid fa-ruler-combined"></i></span>
+        </div>
+        <div class="story-body">
+          <p class="story-meta"><span class="story-no" aria-hidden="true">No. 02</span><span class="tag tag-violet">Auto-research · Position</span></p>
+          <h3 id="wu-2-t">Measurement Is the Bottleneck of <span class="nw">Auto-Research</span></h3>
+          <p id="wu-2-d">We trained 8,298 candidate objectives. The hard part was not generating ideas, but finding a cheap, repeatable proxy that predicted which ideas would survive at scale.</p>
+          <span class="story-link"><span class="story-link-text" id="wu-2-c">Read essay</span> <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </a>
-      <a class="card" href="/causal-lab-benchmark/">
-        <span class="glow"></span>
-        <div class="card-rel">
-          <div class="card-head">
-            <div class="card-ico"><i class="fa-solid fa-flask-vial"></i></div>
-            <span class="tag tag-violet">Causal discovery</span>
-          </div>
-          <h3>Causal Lab Benchmark: Can LLM Agents Discover Causal Mechanisms by Experiment?</h3>
-          <p style="margin-top:8px;">Agents in a synthetic lab — intervening, observing, revising. They predict the right answer with the wrong mechanism, and stop experimenting too soon.</p>
-          <span class="card-link">Read write-up <span class="arr">→</span></span>
+      <a class="story reveal" aria-labelledby="wu-3-t wu-3-c" aria-describedby="wu-3-d" href="/causal-lab-benchmark/">
+        <div class="story-art">
+          <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs><marker id="pa3m" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="a-arrow"/></marker>
+          <pattern id="pa3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="a-gridline"/></pattern></defs>
+          <rect width="400" height="240" fill="url(#pa3)"/>
+          <path class="a-line" marker-end="url(#pa3m)" d="M81.0 68.7L185.3 113.7"/><path class="a-line" marker-end="url(#pa3m)" d="M211.0 115.3L315.3 70.3"/><path class="a-line" marker-end="url(#pa3m)" d="M211.0 124.7L315.3 169.7"/><path class="a-line" marker-end="url(#pa3m)" d="M82.0 64.0L314.0 64.0"/>
+          <path class="a-faint" d="M81.0 171.3L185.3 126.3" stroke-dasharray="3 5"/>
+          <circle class="a-node" cx="70" cy="64" r="11"/><circle class="a-node" cx="70" cy="176" r="11"/><circle class="a-node" cx="330" cy="64" r="11"/><circle class="a-node" cx="330" cy="176" r="11"/>
+          <circle class="a-ring a-ring--accent" cx="200" cy="120" r="24"/>
+          <circle class="a-node a-node--accent" cx="200" cy="120" r="11"/>
+          <text x="176" y="166">do(x)</text>
+          </svg>
+          <span class="story-ico" aria-hidden="true"><i class="fa-solid fa-flask-vial"></i></span>
+        </div>
+        <div class="story-body">
+          <p class="story-meta"><span class="story-no" aria-hidden="true">No. 03</span><span class="tag tag-violet">Causal discovery</span></p>
+          <h3 id="wu-3-t">Causal Lab Benchmark: Can LLM Agents Discover Causal Mechanisms by Experiment?</h3>
+          <p id="wu-3-d">Agents in a synthetic lab — intervening, observing, revising. They predict the right answer with the wrong mechanism, and stop experimenting too soon.</p>
+          <span class="story-link"><span class="story-link-text" id="wu-3-c">Read write-up</span> <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </a>
-      <a class="card" href="/faulty-memory/">
-        <span class="glow"></span>
-        <div class="card-rel">
-          <div class="card-head">
-            <div class="card-ico"><i class="fa-solid fa-brain"></i></div>
-            <span class="tag tag-blue">Agent memory</span>
-          </div>
-          <h3>Useful Memories Become Faulty When Continuously Updated by LLMs</h3>
-          <p style="margin-top:8px;">Agents that compress experience into textual lessons can end up worse than the same model with no memory at all — even on problems they already solved.</p>
-          <span class="card-link">Read write-up <span class="arr">→</span></span>
+      <a class="story reveal" aria-labelledby="wu-4-t wu-4-c" aria-describedby="wu-4-d" style="--d:1" href="/faulty-memory/">
+        <div class="story-art">
+          <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <text x="72" y="47">t₀</text><g transform="translate(64 30) scale(.84)"><path class="a-line" d="M24 26V214M20 208L24 216L28 208"/><path class="a-bars" d="M48 32h26.4M85.9 32h14.7M113.5 32h57.5M182.6 32h41.2M235.8 32h29.7M277.4 32h51.1M339.3 32h30.7M48 52.9h46.6M105.7 53.3h44.4M163.8 53.3h48.9M226 53.1h51.1M287.3 53.2h58.4M356.6 52.7h13.4M48 74.7h51.4M152.6 73.3h35.2M201.1 73.9h63.9M277.6 74.7h45M334.7 74.7h35.3M48 93.9h14.6M76.4 95.4h17.1M174.3 94.6h27.1M213 94.7h33.2M258.4 94.4h43.6M315.1 94.1h23.7M350.4 94.3h19.6M48 114.9h60M120.1 115.3h56M191.5 115.4h55.9M260.9 115.7h32M306.4 117.5h14.2M158.8 138.5h50.1M287.9 136.4h35.5M338.8 135.9h31.2M48 159.4h22.9M144 155.8h36M334.8 156.1h35.2M48 180.6h45.4M108.7 178.6h33.4M157.9 176.8h26.7M199 181.1h59.7M330.8 179.3h39.2M105.1 202.7h57.9M182.3 201.3h15.9"/><path class="a-bars a-bars--gone" d="M112.9 74.1h30.1M106.6 94h52.4M336.1 116.7h33.9M48 136.4h41M99.3 138.2h44.6M220.2 136.2h52.8M190.1 160.1h20.5M223.7 157.2h40.1M279.1 156.6h44.5M273.2 180.6h38.1M48 201.6h14.3M215.1 198.9h62.6M297.2 198.5h26.6M342.8 199.4h27.2"/><path class="a-bars a-bars--bad" d="M83.3 157h46.7M72.4 197.1h19.2"/></g><text x="304" y="228">update n</text>
+          </svg>
+          <span class="story-ico" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+        </div>
+        <div class="story-body">
+          <p class="story-meta"><span class="story-no" aria-hidden="true">No. 04</span><span class="tag tag-blue">Agent memory</span></p>
+          <h3 id="wu-4-t">Useful Memories Become Faulty When Continuously Updated by LLMs</h3>
+          <p id="wu-4-d">Agents that compress experience into textual lessons can end up worse than the same model with no memory at all — even on problems they already solved.</p>
+          <span class="story-link"><span class="story-link-text" id="wu-4-c">Read write-up</span> <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </a>
-      <a class="card" href="/gridrule/">
-        <span class="glow"></span>
-        <div class="card-rel">
-          <div class="card-head">
-            <div class="card-ico"><i class="fa-solid fa-table-cells"></i></div>
-            <span class="tag tag-violet">Interactive RL · Pilot</span>
-          </div>
-          <h3>GridRule: Self-Proposed Subgoal RL in an ARC-AGI-3-Style Environment</h3>
-          <p style="margin-top:8px;">A pilot study — can a 0.8B model learn to decompose multi-step problems by proposing its own subgoals? Compositional generalization, 1.8× baseline, replicated on two seeds.</p>
-          <span class="card-link">Read write-up <span class="arr">→</span></span>
+      <a class="story reveal" aria-labelledby="wu-5-t wu-5-c" aria-describedby="wu-5-d" style="--d:2" href="/gridrule/">
+        <div class="story-art">
+          <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs><pattern id="pa5" x="13.5" y="20.5" width="29" height="29" patternUnits="userSpaceOnUse"><rect class="a-cell" x=".5" y=".5" width="24" height="24" rx="2"/></pattern></defs><rect x="13.5" y="20.5" width="373" height="199" fill="url(#pa5)"/><rect class="a-cell a-cell--path" x="14" y="195" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="43" y="195" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="72" y="195" width="24" height="24" rx="2"/><rect class="a-cell a-cell--goal" x="101" y="137" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="101" y="166" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="101" y="195" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="130" y="137" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="159" y="137" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="188" y="137" width="24" height="24" rx="2"/><rect class="a-cell a-cell--goal" x="217" y="79" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="217" y="108" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="217" y="137" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="246" y="79" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="275" y="79" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="304" y="79" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="333" y="50" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="333" y="79" width="24" height="24" rx="2"/><rect class="a-cell a-cell--goal" x="362" y="21" width="24" height="24" rx="2"/><rect class="a-cell a-cell--path" x="362" y="50" width="24" height="24" rx="2"/>
+          <circle class="a-ring a-ring--accent" cx="374.0" cy="33.0" r="17"/><circle class="a-ring a-ring--accent" cx="113.0" cy="149.0" r="17"/><circle class="a-ring a-ring--accent" cx="229.0" cy="91.0" r="17"/>
+          </svg>
+          <span class="story-ico" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></span>
+        </div>
+        <div class="story-body">
+          <p class="story-meta"><span class="story-no" aria-hidden="true">No. 05</span><span class="tag tag-violet">Interactive RL · Pilot</span></p>
+          <h3 id="wu-5-t">GridRule: <span class="nw">Self-Proposed</span> Subgoal RL in an <span class="nw">ARC-AGI-3-Style</span> Environment</h3>
+          <p id="wu-5-d">A pilot study — can a 0.8B model learn to decompose multi-step problems by proposing its own subgoals? Compositional generalization, 1.8× baseline, replicated on two seeds.</p>
+          <span class="story-link"><span class="story-link-text" id="wu-5-c">Read write-up</span> <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </a>
     </div>
@@ -266,248 +656,224 @@
 </section>
 
 <!-- ===================== PUBLICATIONS ===================== -->
-<section id="publications" class="section">
-  <div class="wrap fade">
-    <div class="kicker">Selected works</div>
-    <h2 class="h-lg">Publications</h2>
+<section id="publications" class="section" aria-labelledby="pubs-title">
+  <div class="wrap split">
+    <header class="split-aside sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">06</span><span class="kicker">Selected works</span></div>
+      <h2 class="sec-title" id="pubs-title">Publications</h2>
+      <p class="sec-dek prose">Newest first. More on <a href="https://scholar.google.com/citations?hl=en&amp;user=bqrq-HUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      <nav class="jump jump--years" aria-label="Publications by year">
+        <a href="#pubs-2026">2026<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#pubs-2025">2025<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#pubs-2024">2024<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#pubs-2023">2023<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#pubs-2021">2021<span class="jump-arr" aria-hidden="true">↓</span></a>
+      </nav>
+    </header>
 
-    <div class="pubyear"><span class="yr">2026</span><span class="line"></span></div>
-
-    <div class="pub">
-      <div class="pub-badges">
-        <span class="badge badge-pre">Preprint</span>
-        <a class="badge badge-writeup" href="/causal-lab-benchmark/">Interactive write-up ↗</a>
-      </div>
-      <div class="pub-title"><a href="https://arxiv.org/pdf/2605.26029" target="_blank" rel="noopener">CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists</a></div>
-      <div class="pub-authors">Junlin Yang*, <span class="me">Dylan Zhang*</span>, Xiangchen Song, Qirun Dai, Xiao Liu, Yuen Chen, Aniket Vashishtha, Jing Shi, Chenhao Tan, Hao Peng <span class="eq">(*equal contribution, project leads)</span></div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-badges">
-        <span class="badge badge-venue">NeurIPS 2026</span>
-        <a class="badge badge-writeup" href="/faulty-memory/">Interactive write-up ↗</a>
-      </div>
-      <div class="pub-title"><a href="https://arxiv.org/pdf/2605.12978" target="_blank" rel="noopener">Useful Memories Become Faulty When Continuously Updated by LLMs</a></div>
-      <div class="pub-authors"><span class="me">Dylan Zhang</span>, et al.</div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-badges"><span class="badge badge-venue">ICML 2026</span></div>
-      <div class="pub-title"><a href="https://arxiv.org/pdf/2602.01058" target="_blank" rel="noopener">Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</a></div>
-      <div class="pub-authors"><span class="me">Dylan Zhang</span>, Yufeng Xu, Haojin Wang, Qingzhi Chen, Hao Peng</div>
-    </div>
-
-    <div class="pubyear"><span class="yr">2025</span><span class="line"></span></div>
-
-    <div class="pub">
-      <div class="pub-badges"><span class="badge badge-spot">NeurIPS 2025 · Spotlight</span></div>
-      <div class="pub-title"><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a></div>
-      <div class="pub-authors"><span class="me">Dylan Zhang</span>, et al.</div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-title">The Best Instruction-Tuning Data are Those That Fit</div>
-      <div class="pub-authors"><span class="me">Dylan Zhang</span>, Qirun Dai, Hao Peng</div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-title">Improving Influence-based Instruction Tuning Data Selection for Balanced Learning of Diverse Capabilities</div>
-      <div class="pub-authors">Qirun Dai, <span class="me">Dylan Zhang</span>, Jiaqi W. Ma, Hao Peng</div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-title">Entropy-Regularized Process Reward Model</div>
-      <div class="pub-authors">Hanning Zhang*, Pengcheng Wang*, Shizhe Diao*, Yong Lin, Rui Pan, <span class="me">Dylan Zhang</span>, Pavlo Molchanov, Tong Zhang</div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-title">ScaleBiO: Scalable Bilevel Optimization for LLM Data Reweighting</div>
-      <div class="pub-authors"><span class="me">Dylan Zhang*</span>, Rui Pan*, Hanning Zhang*, Xingyuan Pan*, Minrui Xu, Jipeng Zhang, Renjie Pi, Xiaoyu Wang, Tong Zhang <span class="eq">(*equal contribution)</span></div>
-    </div>
-
-    <div class="pubyear"><span class="yr">2024</span><span class="line"></span></div>
-
-    <div class="pub">
-      <div class="pub-title">Only-IF: Revealing the Decisive Effect of Instruction Diversity on Generalization</div>
-      <div class="pub-authors"><span class="me">Dylan Zhang</span>, Justin Wang, Francois Charton</div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-title">SciCode: A Research Coding Benchmark Curated by Scientists</div>
-      <div class="pub-authors">Minyang Tian*, Luyu Gao*, <span class="me">Dylan Zhang</span>, Xinan Chen, … (multi-institution collaboration)</div>
-    </div>
-
-    <div class="pubyear"><span class="yr">2023</span><span class="line"></span></div>
-
-    <div class="pub">
-      <div class="pub-title">Making Large Language Models Better Reasoners with Step-Aware Verifier</div>
-      <div class="pub-authors">Yifei Li, Zeqi Lin, <span class="me">Dylan Zhang</span>, Qiang Fu, Bei Chen, Jian-Guang Lou, Weizhu Chen</div>
-    </div>
-
-    <div class="pubyear"><span class="yr">2021</span><span class="line"></span></div>
-
-    <div class="pub">
-      <div class="pub-title">Pre-training Co-evolutionary Protein Representation via a Pairwise Masked Language Model</div>
-      <div class="pub-authors">Liang He, <span class="me">Dylan Zhang</span>, Lijun Wu, Huanhuan Xia, Fusong Ju, He Zhang, Siyuan Liu, …, Tie-Yan Liu</div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== EXPERIENCE + EDUCATION ===================== -->
-<section id="experience" class="section section-tint">
-  <div class="wrap fade">
-    <div class="kicker">Experience</div>
-    <h2 class="h-lg">Where I've worked</h2>
-    <div class="xp">
-      <div class="xp-row">
-        <div class="xp-left">
-          <div class="xp-ico"><i class="fa-brands fa-google"></i></div>
-          <div><div class="xp-role">Student Researcher</div><div class="xp-org">Google</div></div>
+    <div class="split-body pubs">
+      <div class="pub-year" id="pubs-2026">
+        <p class="yr">2026</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <div class="pub-badges">
+              <span class="badge badge-pre">Preprint</span>
+              <a class="badge badge-writeup" href="/causal-lab-benchmark/">Interactive write-up ↗</a>
+            </div>
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2605.26029" target="_blank" rel="noopener">CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists</a></h3>
+            <p class="pub-authors">Junlin Yang*, <span class="me">Dylan Zhang*</span>, Xiangchen Song, Qirun Dai, Xiao Liu, Yuen Chen, Aniket Vashishtha, Jing Shi, Chenhao Tan, Hao Peng <span class="eq">(*equal contribution, project leads)</span></p>
+          </article>
+          <article class="pub reveal">
+            <div class="pub-badges">
+              <span class="badge badge-venue">NeurIPS 2026</span>
+              <a class="badge badge-writeup" href="/faulty-memory/">Interactive write-up ↗</a>
+            </div>
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2605.12978" target="_blank" rel="noopener">Useful Memories Become Faulty When Continuously Updated by LLMs</a></h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, et al.</p>
+          </article>
+          <article class="pub reveal">
+            <div class="pub-badges"><span class="badge badge-venue">ICML 2026</span></div>
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2602.01058" target="_blank" rel="noopener">Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</a></h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Yufeng Xu, Haojin Wang, Qingzhi Chen, Hao Peng</p>
+          </article>
         </div>
-        <div class="xp-meta"><div class="xp-when">May 2025 – Present</div><div class="xp-where"><i class="fa-solid fa-location-dot"></i> Mountain View, CA</div></div>
       </div>
-      <div class="xp-row">
-        <div class="xp-left">
-          <div class="xp-ico"><i class="fa-brands fa-microsoft"></i></div>
-          <div><div class="xp-role">Research Intern</div><div class="xp-org">Microsoft Research</div></div>
-        </div>
-        <div class="xp-meta"><div class="xp-when">May 2024 – Aug 2024</div><div class="xp-where"><i class="fa-solid fa-location-dot"></i> Redmond, WA</div></div>
-      </div>
-      <div class="xp-row">
-        <div class="xp-left">
-          <div class="xp-ico"><i class="fa-brands fa-microsoft"></i></div>
-          <div><div class="xp-role">Research Intern</div><div class="xp-org">Microsoft Research</div></div>
-        </div>
-        <div class="xp-meta"><div class="xp-when">May 2023 – Aug 2023</div><div class="xp-where"><i class="fa-solid fa-location-dot"></i> Redmond, WA</div></div>
-      </div>
-    </div>
 
-    <h3 id="earlier-research" class="kicker research-history-heading">Earlier research</h3>
-    <ul class="research-history">
-      <li>
-        <strong>Software testing.</strong> I coauthored <a href="https://lingming.cs.illinois.edu/publications/icse2024b.pdf" target="_blank" rel="noopener">FuzzGPT</a> (ICSE 2024), which uses LLMs to generate unusual programs that uncover bugs in PyTorch and TensorFlow, with Lingming Zhang, Steven Xia, and collaborators.
-      </li>
-      <li>
-        <strong>Proof automation.</strong> My work with Talia Ringer and collaborators includes <a href="https://www.alexsanchezstern.com/papers/qed-cartographer-icse2025-extended.pdf" target="_blank" rel="noopener">QEDCartographer</a> (ICSE 2025), which uses reward-free reinforcement learning to guide Coq proof search; <a href="https://conf.researchr.org/details/icse-2023/icse-2023-demonstrations/21/Proofster-Automated-Formal-Verification" target="_blank" rel="noopener">Proofster</a> (ICSE 2023 Demonstrations), a web interface for automated proof synthesis; and <a href="https://arxiv.org/abs/2305.04369" target="_blank" rel="noopener">Getting More out of Large Language Models for Proofs</a> (AITP 2023), studying failures of common prompting methods for theorem proving.
-      </li>
-      <li>
-        <strong>Learning structural recursion.</strong> In <a href="https://arxiv.org/abs/2401.12947" target="_blank" rel="noopener">Transformer-Based Models Are Not Yet Perfect At Learning to Emulate Structural Recursion</a> (TMLR 2024), we studied whether transformers learn recursive computations, finding shortcut behavior and failures on underrepresented cases.
-      </li>
-      <li>
-        <strong>Proof-oriented programming in F*.</strong> With Justin Wang and Tianran Sun, I developed <a href="https://arxiv.org/abs/2502.11901" target="_blank" rel="noopener">PoPilot</a> (2025 preprint), using synthetic training data to improve proof generation and repair at both function and repository level.
-      </li>
-    </ul>
-
-    <div class="kicker" style="margin-top: 44px;">Education</div>
-    <div class="xp">
-      <div class="xp-row">
-        <div class="xp-left">
-          <div class="xp-ico">🎓</div>
-          <div><div class="xp-role">Ph.D. in Computer Science</div><div class="xp-org">University of Illinois Urbana-Champaign · Advisor: Prof. Hao Peng (ALTA)</div></div>
+      <div class="pub-year" id="pubs-2025">
+        <p class="yr">2025</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <div class="pub-badges"><span class="badge badge-spot"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2025 · Spotlight</span></div>
+            <h3 class="pub-title"><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a></h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, et al.</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title">The Best <span class="nw">Instruction-Tuning</span> Data are Those That Fit</h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Qirun Dai, Hao Peng</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title">Improving <span class="nw">Influence-based</span> Instruction Tuning Data Selection for Balanced Learning of Diverse Capabilities</h3>
+            <p class="pub-authors">Qirun Dai, <span class="me">Dylan Zhang</span>, Jiaqi W. Ma, Hao Peng</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title"><span class="nw">Entropy-Regularized</span> Process Reward Model</h3>
+            <p class="pub-authors">Hanning Zhang*, Pengcheng Wang*, Shizhe Diao*, Yong Lin, Rui Pan, <span class="me">Dylan Zhang</span>, Pavlo Molchanov, Tong Zhang</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title">ScaleBiO: Scalable Bilevel Optimization for LLM Data Reweighting</h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang*</span>, Rui Pan*, Hanning Zhang*, Xingyuan Pan*, Minrui Xu, Jipeng Zhang, Renjie Pi, Xiaoyu Wang, Tong Zhang <span class="eq">(*equal contribution)</span></p>
+          </article>
         </div>
-        <div class="xp-meta"><div class="xp-when">2022 – Present</div><div class="xp-where">🌽 Champaign, IL</div></div>
+      </div>
+
+      <div class="pub-year" id="pubs-2024">
+        <p class="yr">2024</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <h3 class="pub-title"><span class="nw">Only-IF</span>: Revealing the Decisive Effect of Instruction Diversity on Generalization</h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Justin Wang, Francois Charton</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title">SciCode: A Research Coding Benchmark Curated by Scientists</h3>
+            <p class="pub-authors">Minyang Tian*, Luyu Gao*, <span class="me">Dylan Zhang</span>, Xinan Chen, … (multi-institution collaboration)</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="pub-year" id="pubs-2023">
+        <p class="yr">2023</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <h3 class="pub-title">Making Large Language Models Better Reasoners with <span class="nw">Step-Aware</span> Verifier</h3>
+            <p class="pub-authors">Yifei Li, Zeqi Lin, <span class="me">Dylan Zhang</span>, Qiang Fu, Bei Chen, <span class="nw">Jian-Guang Lou</span>, Weizhu Chen</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="pub-year" id="pubs-2021">
+        <p class="yr">2021</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <h3 class="pub-title"><span class="nw">Pre-training</span> <span class="nw">Co-evolutionary</span> Protein Representation via a Pairwise Masked Language Model</h3>
+            <p class="pub-authors">Liang He, <span class="me">Dylan Zhang</span>, Lijun Wu, Huanhuan Xia, Fusong Ju, He Zhang, Siyuan Liu, …, <span class="nw">Tie-Yan Liu</span></p>
+          </article>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===================== COLLABORATORS ===================== -->
-<section id="people" class="section">
-  <div class="wrap fade">
-    <div class="kicker">Collaborators</div>
-    <h2 class="h-lg">I am particularly grateful for the experience working with and learning from junior collaborators:</h2>
-    <p class="people-intro">Research is a team effort. I’ve been fortunate to learn from and build alongside these collaborators.</p>
+<section id="people" class="section people" aria-labelledby="people-title">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">07</span><span class="kicker">Collaborators</span></div>
+      <h2 class="sec-title sec-title--standfirst" id="people-title">I am particularly grateful for the experience working with and learning from junior collaborators:</h2>
+      <p class="people-intro">Research is a team effort. I’ve been fortunate to learn from and build alongside these collaborators.</p>
+    </header>
 
-    <div class="people-grid">
-      <a class="person-card" href="https://zoryzhang.notion.site/" target="_blank" rel="noopener">
+    <ul class="people-grid reveal">
+      <li><a class="person-card" href="https://zoryzhang.notion.site/" target="_blank" rel="noopener">
         <span class="person-monogram" aria-hidden="true">ZZ</span>
         <span class="person-copy"><strong>Zory Zhang</strong><small>Ph.D. · Brown University</small></span>
         <i class="fa-solid fa-arrow-up-right-from-square person-link-icon" aria-hidden="true"></i>
-      </a>
-      <a class="person-card" href="https://jiazheng-wang-yes.github.io/" target="_blank" rel="noopener">
+      </a></li>
+      <li><a class="person-card" href="https://jiazheng-wang-yes.github.io/" target="_blank" rel="noopener">
         <span class="person-monogram" aria-hidden="true">JW</span>
         <span class="person-copy"><strong>Justin Wang</strong><small>M.S. · University of Chicago</small></span>
         <i class="fa-solid fa-arrow-up-right-from-square person-link-icon" aria-hidden="true"></i>
-      </a>
-      <a class="person-card" href="https://scholar.google.com/citations?user=KNy8jlgAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+      </a></li>
+      <li><a class="person-card" href="https://scholar.google.com/citations?user=KNy8jlgAAAAJ&amp;hl=en" target="_blank" rel="noopener">
         <span class="person-monogram" aria-hidden="true">TS</span>
         <span class="person-copy"><strong>Tianran Sun</strong><small>Language Technologies Institute · CMU</small></span>
         <i class="fa-solid fa-arrow-up-right-from-square person-link-icon" aria-hidden="true"></i>
-      </a>
-      <a class="person-card" href="https://qrdai.github.io/" target="_blank" rel="noopener">
+      </a></li>
+      <li><a class="person-card" href="https://qrdai.github.io/" target="_blank" rel="noopener">
         <span class="person-monogram" aria-hidden="true">QD</span>
         <span class="person-copy"><strong>Qirun Dai</strong><small>Ph.D. · University of Chicago</small></span>
         <i class="fa-solid fa-arrow-up-right-from-square person-link-icon" aria-hidden="true"></i>
-      </a>
-      <a class="person-card" href="https://yangjl2003.github.io/" target="_blank" rel="noopener">
+      </a></li>
+      <li><a class="person-card" href="https://yangjl2003.github.io/" target="_blank" rel="noopener">
         <span class="person-monogram" aria-hidden="true">JY</span>
         <span class="person-copy"><strong>Junlin Yang</strong><small>CS Ph.D. · Tsinghua University</small></span>
         <i class="fa-solid fa-arrow-up-right-from-square person-link-icon" aria-hidden="true"></i>
-      </a>
-      <a class="person-card" href="https://scholar.google.com/citations?user=uHZA9JsAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+      </a></li>
+      <li><a class="person-card" href="https://scholar.google.com/citations?user=uHZA9JsAAAAJ&amp;hl=en" target="_blank" rel="noopener">
         <span class="person-monogram" aria-hidden="true">ZW</span>
         <span class="person-copy"><strong>Zhengkun Wu</strong><small>Undergraduate · Tsinghua IIIS</small></span>
         <i class="fa-solid fa-arrow-up-right-from-square person-link-icon" aria-hidden="true"></i>
-      </a>
-      <div class="person-card">
+      </a></li>
+      <li><div class="person-card">
         <span class="person-monogram" aria-hidden="true">YL</span>
         <span class="person-copy"><strong>Yanshan Lin</strong><small>Undergraduate · Tsinghua IIIS</small></span>
-      </div>
-      <div class="person-card">
+      </div></li>
+      <li><div class="person-card">
         <span class="person-monogram" aria-hidden="true">AY</span>
         <span class="person-copy"><strong>An Yan</strong><small>Undergraduate · Tsinghua IIIS</small></span>
-      </div>
-      <div class="person-card">
+      </div></li>
+      <li><div class="person-card">
         <span class="person-monogram" aria-hidden="true">HW</span>
         <span class="person-copy"><strong>Haoming Wen</strong><small>Undergraduate · Tsinghua IIIS</small></span>
-      </div>
-      <a class="person-card" href="https://zephyr271828.github.io/" target="_blank" rel="noopener">
+      </div></li>
+      <li><a class="person-card" href="https://zephyr271828.github.io/" target="_blank" rel="noopener">
         <span class="person-monogram" aria-hidden="true">FX</span>
         <span class="person-copy"><strong>Felix Xu</strong><small>Ph.D. · NYU Shanghai</small></span>
         <i class="fa-solid fa-arrow-up-right-from-square person-link-icon" aria-hidden="true"></i>
-      </a>
-    </div>
+      </a></li>
+    </ul>
   </div>
 </section>
 
 </main>
 
 <!-- ===================== FOOTER / CONTACT ===================== -->
-<footer id="contact" class="footer">
+<footer id="contact" class="footer" aria-labelledby="contact-title">
+  <div class="footer-glow" aria-hidden="true"></div>
   <div class="wrap">
+    <div class="sec-meta"><span class="sec-num" aria-hidden="true">08</span><span class="kicker">Contact</span></div>
     <div class="footer-grid">
-      <div class="footer-col">
-        <h3>Let's talk.</h3>
-        <p style="color:#cfc6ea; max-width: 340px;">Always happy to chat about post-training, RL, agents, and AI for science — or potential collaborations and internships.</p>
+      <div class="footer-main">
+        <h2 class="footer-title" id="contact-title">Let’s <em>talk.</em></h2>
+        <p class="footer-dek">Always happy to chat about post-training, RL, agents, and AI for science — or potential collaborations and internships.</p>
+        <div class="email-row">
+          <a class="footer-email" href="mailto:shizhuo2@illinois.edu"><span>shizhuo2@illinois.edu</span> <span class="arr" aria-hidden="true">→</span></a>
+          <button class="copy-btn" type="button" data-copy="shizhuo2@illinois.edu" aria-label="Copy email address" hidden>
+            <i class="fa-regular fa-copy" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i><span class="copy-label">Copy</span>
+          </button>
+          <span class="copy-status sr-only" role="status" aria-live="polite"></span>
+        </div>
         <div class="social">
-          <a href="mailto:shizhuo2@illinois.edu"><i class="fa-solid fa-envelope"></i> Email</a>
-          <a href="https://scholar.google.com/citations?hl=en&user=bqrq-HUAAAAJ" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap"></i> Scholar</a>
-          <a href="https://github.com/DylanZSZ" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-          <a href="https://x.com/dylan_works_" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+          <a href="mailto:shizhuo2@illinois.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=bqrq-HUAAAAJ" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Scholar</a>
+          <a href="https://github.com/DylanZSZ" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://x.com/dylan_works_" target="_blank" rel="noopener"><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg> Twitter</a>
         </div>
       </div>
-      <div class="footer-col">
-        <h4>Navigate</h4>
+      <nav class="footer-col footer-nav" aria-label="Footer">
+        <h3>Navigate</h3>
+        <a href="#highlights">Highlights</a>
+        <a href="#experience">Experience</a>
         <a href="#vision">Research vision</a>
         <a href="#news">News</a>
         <a href="#writing">Write-ups</a>
         <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
         <a href="#people">People</a>
-      </div>
-      <div class="footer-col">
-        <h4>Off the clock</h4>
-        <p style="color:#b3a9d4;">😂 Minions &amp; stand-up comedy</p>
-        <p style="color:#b3a9d4;">🏎️ Cars &amp; planes</p>
+      </nav>
+      <div class="footer-col footer-off">
+        <h3>Off the clock</h3>
+        <p>😂&nbsp;Minions &amp; stand-up comedy</p>
+        <p>🏎️&nbsp;Cars &amp; planes</p>
+        <p class="footer-status"><span class="blip" aria-hidden="true"></span> Open to Spring 2027 opportunities</p>
       </div>
     </div>
     <div class="footer-note">
       <span>© 2026 Dylan Zhang · Champaign, IL</span>
       <span>Design refreshed 2026 — thanks to my labmate Deema for the original template.</span>
+      <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>
 
-<script src="home.js"></script>
+<script src="home.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
