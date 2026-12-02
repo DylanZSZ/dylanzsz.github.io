@@ -105,11 +105,13 @@
 
     <div class="hero-grid">
       <figure class="portrait">
-        <div class="portrait-frame">
-          <div class="monogram" aria-hidden="true">
-            <span class="mono-d">D</span><span class="mono-z">Z</span>
-          </div>
-          <img src="headshot-560.jpg" alt="Dylan Zhang" width="511" height="560" fetchpriority="high" onerror="this.parentNode.parentNode.classList.add('no-photo')">
+        <div class="portrait-slot">
+          <button class="portrait-frame" type="button" aria-label="Spin Dylan’s portrait" title="Click to spin" disabled>
+            <span class="monogram" aria-hidden="true">
+              <span class="mono-d">D</span><span class="mono-z">Z</span>
+            </span>
+            <img src="headshot-560.jpg" alt="Dylan Zhang" width="511" height="560" fetchpriority="high" draggable="false" onerror="document.querySelector('.portrait').classList.add('no-photo')">
+          </button>
         </div>
         <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
           <defs><path id="seal-path" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>

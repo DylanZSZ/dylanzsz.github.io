@@ -175,6 +175,156 @@
     photo.addEventListener('load', function () { if (photo.naturalWidth > 0) portrait.classList.remove('no-photo'); });
   }
 
+  // ---------------------------------------------------------------- click-to-spin / fly / return portrait
+  // Interaction inspired by Haojin Wang's portrait:
+  // https://github.com/haojinw0027/haojinw0027.github.io/commit/fa6955933505d4e24890f78d29eba70421ef0159
+  (function () {
+    var button = portrait && portrait.querySelector('button.portrait-frame');
+    var slot = portrait && portrait.querySelector('.portrait-slot');
+    if (!button || !slot || !photo) return;
+    var motion = mq('(prefers-reduced-motion: reduce)');
+    var state = 'idle', frame = null, previousTime = null;
+    var x = 0, y = 0, width = 0, height = 0, angle = 0;
+    var vx = 0, vy = 0, home = null;
+    var spinSpeed = 150, travelSpeed = 95, returnTime = 900;
+
+    function setState(next) {
+      state = next;
+      button.dataset.motion = next;
+      var action = next === 'idle' ? 'Spin Dylan’s portrait' : next === 'spin'
+        ? 'Let Dylan’s portrait fly' : 'Return Dylan’s portrait home';
+      button.setAttribute('aria-label', action);
+      button.setAttribute('title', next === 'idle' ? 'Click to spin' : next === 'spin'
+        ? 'Click to fly · Esc to stop' : 'Click to return · Esc to stop');
+      button.setAttribute('aria-pressed', next === 'idle' ? 'false' : 'true');
+    }
+    function stopFrame() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      previousTime = null;
+    }
+    function land() {
+      var focused = document.activeElement === button;
+      stopFrame();
+      slot.appendChild(button);
+      button.classList.remove('is-floating');
+      ['width', 'height', 'transform'].forEach(function (key) { button.style.removeProperty(key); });
+      angle = 0;
+      home = null;
+      setState('idle');
+      if (focused) button.focus({ preventScroll: true });
+    }
+    function syncAvailable() {
+      if (motion.matches || photo.naturalWidth === 0) land();
+      button.disabled = motion.matches || photo.naturalWidth === 0;
+      if (motion.matches) button.title = 'Portrait animation is off with reduced motion';
+      else setState(state);
+    }
+    function render() {
+      button.style.transform = 'translate3d(' + (x - width / 2) + 'px,' +
+        (y - height / 2) + 'px,0) rotate(' + angle + 'deg)';
+    }
+    function radius() { return Math.hypot(width, height) / 2 + 6; }
+    function confine() {
+      var edge = radius();
+      x = Math.max(edge, Math.min(innerWidth - edge, x));
+      y = Math.max(edge, Math.min(innerHeight - edge, y));
+    }
+    function lift() {
+      var rect = slot.getBoundingClientRect();
+      // Leave space for the corners of the rotating arch, even in a short viewport.
+      var scale = Math.min(1, (Math.min(innerWidth, innerHeight) - 16) / Math.hypot(rect.width, rect.height));
+      width = rect.width * scale;
+      height = rect.height * scale;
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+      var focused = document.activeElement === button;
+      document.body.appendChild(button);
+      button.classList.add('is-floating');
+      button.style.width = width + 'px';
+      button.style.height = height + 'px';
+      confine();
+      render();
+      if (focused) button.focus({ preventScroll: true });
+    }
+    function startFrame() {
+      if (frame === null && state !== 'idle' && !document.hidden) {
+        previousTime = null;
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    function tick(now) {
+      frame = null;
+      var elapsed = previousTime === null ? 0 : Math.min(now - previousTime, 50);
+      previousTime = now;
+      if (state === 'return') {
+        home.elapsed += elapsed;
+        var progress = Math.min(home.elapsed / returnTime, 1);
+        var ease = 1 - Math.pow(1 - progress, 3);
+        var rect = slot.getBoundingClientRect();
+        x = home.x + (rect.left + rect.width / 2 - home.x) * ease;
+        y = home.y + (rect.top + rect.height / 2 - home.y) * ease;
+        angle = home.angle + (home.endAngle - home.angle) * ease;
+        if (progress === 1) { land(); return; }
+      } else {
+        angle += spinSpeed * elapsed / 1000;
+        if (state === 'fly') {
+          x += vx * elapsed / 1000;
+          y += vy * elapsed / 1000;
+          var edge = radius();
+          var bounceX = (x <= edge && vx < 0) || (x >= innerWidth - edge && vx > 0);
+          var bounceY = (y <= edge && vy < 0) || (y >= innerHeight - edge && vy > 0);
+          if (bounceX) vx = -vx;
+          if (bounceY) vy = -vy;
+          if (bounceX || bounceY) {
+            // Vary each rebound without ever pointing back through the wall.
+            var direction = Math.atan2(vy, vx) + (Math.random() - .5) * .4;
+            var nextX = Math.cos(direction) * travelSpeed;
+            var nextY = Math.sin(direction) * travelSpeed;
+            if (nextX * vx > 0 && nextY * vy > 0) { vx = nextX; vy = nextY; }
+          }
+          confine();
+        }
+      }
+      render();
+      if (state !== 'idle') frame = requestAnimationFrame(tick);
+    }
+    button.addEventListener('click', function () {
+      if (motion.matches || button.disabled) return;
+      if (state === 'idle') {
+        lift();
+        setState('spin');
+      } else if (state === 'spin') {
+        var direction = [.6, 2.5, 3.8, 5.7][Math.floor(Math.random() * 4)];
+        vx = Math.cos(direction) * travelSpeed;
+        vy = Math.sin(direction) * travelSpeed;
+        setState('fly');
+      } else if (state === 'fly') {
+        home = { x: x, y: y, angle: angle, endAngle: Math.ceil(angle / 360) * 360, elapsed: 0 };
+        setState('return');
+      } else {
+        land();
+      }
+      startFrame();
+    });
+    button.addEventListener('dragstart', function (event) { event.preventDefault(); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && state !== 'idle') { event.preventDefault(); land(); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopFrame(); else startFrame();
+    });
+    window.addEventListener('resize', function () { if (state !== 'idle') land(); });
+    window.addEventListener('beforeprint', land);
+    window.addEventListener('pagehide', land);
+    if (menuBtn) menuBtn.addEventListener('click', function () { if (menuOpen()) land(); });
+    if (motion.addEventListener) motion.addEventListener('change', syncAvailable);
+    photo.addEventListener('load', syncAvailable);
+    photo.addEventListener('error', syncAvailable);
+    setState('idle');
+    syncAvailable();
+  })();
+
   // ---------------------------------------------------------------- loops run only while visible
   // Every looping animation (seal, status blips, causal graph, hero glow) pauses when it is
   // off-screen or the tab is hidden, so reading the page costs (almost) nothing.
@@ -263,3 +413,4 @@
     });
   }
 })();
+
