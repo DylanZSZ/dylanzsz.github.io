@@ -1493,3 +1493,10 @@ a.person-card:hover .person-link-icon { transform: translate(3px, -3px); color: 
 .story--atlas { grid-column: 1 / -1; }
 .story--atlas .story-art { flex-basis: 38%; }
 @media (max-width: 700px) { .story--atlas .story-art { flex-basis: auto; } }
+
+/* Small, playable introductions to the six featured projects. */
+.research-playground { padding:72px 0; border-top:1px solid var(--rule); }
+.hero-demo-link { display:flex; flex-wrap:wrap; gap:4px 14px; margin:20px 0 0; font-size:14px; }
+.hero-demo-link a { font-weight:600; text-underline-offset:4px; }
+.hero-demo-link span { color:var(--ink-3); font-size:13px; }
+@media(max-width:700px) { .research-playground { padding:40px 0; } }

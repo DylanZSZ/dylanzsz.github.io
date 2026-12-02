@@ -618,3 +618,7 @@ figure.full.half { max-width: 540px; margin-left: auto; margin-right: auto; }
   .band { padding: 30px 0; page-break-inside: avoid; }
   body { font-size: 11pt; }
 }
+
+/* Keep the two-way comparison readable on narrow screens. */
+.controls.controls-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:860px) { .controls.controls-pair { grid-template-columns:minmax(0,1fr); } }

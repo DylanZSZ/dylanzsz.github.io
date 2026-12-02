@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="module" src="/research-demos/lab.js"></script>
 </head>
 <body>
 
@@ -69,6 +70,8 @@
 </header>
 
 <main>
+<research-demo id="interactive-demo" project="causal" continue="#tldr"><p><a href="#tldr">Explore the research</a></p></research-demo>
+
 
 <!-- =============================================================== -->
 <section id="tldr" class="band band-tldr">
@@ -94,7 +97,7 @@
       Suppose you want to know how a crystal's temperature drives its resonance frequency. An LLM agent can help in two very different ways.
     </p>
 
-    <div class="controls" style="grid-template-columns: 1fr 1fr;">
+    <div class="controls controls-pair">
       <div class="control">
         <h4>① Retrieve</h4>
         <p>Recall from Wikipedia or its training data that <em>temperature causes frequency</em>. Fast, often right &mdash; and useless the moment the answer lies beyond the current frontier of human knowledge.</p>
