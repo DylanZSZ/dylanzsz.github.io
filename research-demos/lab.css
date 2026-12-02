@@ -31,8 +31,9 @@ a:focus-visible{outline:3px solid var(--ra-accent);outline-offset:4px}
 .ra-caption strong{font-size:16px;display:block;line-height:1.4}
 .ra-caption p{font-size:16px;color:var(--ra-muted);margin-top:7px;line-height:1.6}
 .ra-progress{display:flex;gap:5px;padding:0 24px;margin-top:auto}
-.ra-progress span{height:3px;background:var(--ra-line);flex:1;border-radius:4px;transition:background .5s}
-.ra-progress span.passed{background:var(--ra-accent)}
+.ra-progress span{height:3px;background:var(--ra-line);flex:1;border-radius:4px;overflow:hidden}
+.ra-progress i{display:block;height:100%;background:var(--ra-accent);transform:scaleX(0);transform-origin:left}
+.ra-progress span.passed i{transform:scaleX(1)}
 .ra-card-foot{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px 24px;font-size:12px}
 .ra-card-foot>span{color:var(--ra-muted)}
 .ra-card-foot a{font-size:13px;font-weight:600;white-space:nowrap}
@@ -64,4 +65,4 @@ a:focus-visible{outline:3px solid var(--ra-accent);outline-offset:4px}
 .single .ra-card-foot{padding:20px 32px}
 @media(max-width:1100px){.ra-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){:host{width:calc(100% - 28px);margin:40px auto}.ra-gallery{grid-template-columns:minmax(0,1fr);gap:24px}.ra-card h2,.ra-card h3{min-height:0}.ra-description{min-height:0}.ra-caption{min-height:135px}.ra-visual{height:280px;padding:18px}.single .ra-card-head{padding:24px}.single .ra-card h2{font-size:26px}.single .ra-visual{height:280px;padding:18px}.single .ra-caption{padding:20px 24px;min-height:135px}.single .ra-caption p{font-size:16px}.single .ra-progress{padding:0 24px}.single .ra-card-foot{padding:18px 24px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ra-progress span.current i{transform:scaleX(1)}}
