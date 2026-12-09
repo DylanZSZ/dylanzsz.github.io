@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="home.css?v=20261209">
+<link rel="stylesheet" href="home.css?v=20261209b">
 <script>
   // Progressive enhancement flag + theme restore (runs before first paint).
   (function () {
@@ -158,7 +158,7 @@
             </ul>
             <p class="hero-meet-k">New research, come ask me</p>
             <ul class="hero-meet-list hero-meet-list--row">
-              <li><a href="/olive/">OLIVE</a></li>
+              <li><a href="https://arxiv.org/abs/2609.36246" target="_blank" rel="noopener">OLIVE</a> <a class="hero-meet-note" href="/olive/">research notes</a></li>
               <li><a href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener">Diverse-SFT</a></li>
             </ul>
           </div>
@@ -217,22 +217,27 @@
     </header>
 
     <div class="lead-grid">
-      <a class="lead-card reveal" href="/olive/" aria-labelledby="lead-1-t lead-1-c" aria-describedby="lead-1-d">
-        <p class="lead-meta"><span class="tag tag-violet">Post-training · Research notes</span><span class="lead-when">Sep 2026</span></p>
+      <article class="lead-card reveal" aria-labelledby="lead-1-t">
+        <p class="lead-meta"><span class="tag tag-violet">Post-training · Preprint · Project lead</span><span class="lead-when">Sep 2026</span></p>
         <h3 id="lead-1-t">OLIVE</h3>
-        <p class="lead-full">Online Intervention</p>
-        <p class="lead-text" id="lead-1-d">Let the student try, have a stronger teacher continue from there, and train on what the teacher does next. On 18 reasoning environments it <strong>more than doubles a small student’s average accuracy</strong> (3.3% to 7.8%), and it raises agent success in all five interactive environments we tested.</p>
-        <p class="lead-by">With Haojin Wang and collaborators at MIT, the MIT-IBM Watson Lab, UPenn, and UW.</p>
-        <span class="lead-link"><span class="lead-link-text" id="lead-1-c">Read the research notes</span> <span class="arr" aria-hidden="true">→</span></span>
-      </a>
-      <a class="lead-card reveal" style="--d:1" href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener" aria-labelledby="lead-2-t lead-2-c" aria-describedby="lead-2-d">
+        <p class="lead-full">Learning from Teacher Continuations at Student States</p>
+        <p class="lead-text">Online intervention: let the student try, have a stronger teacher continue from there, and train on what the teacher does next. On 18 reasoning environments it <strong>more than doubles a small student’s average accuracy</strong> (3.3% to 7.8%), and it raises agent success in all five interactive environments we tested.</p>
+        <p class="lead-by">Co-first-authored with Haojin Wang; I’m the project lead. With collaborators at MIT, the MIT-IBM Watson Lab, UPenn, and UW.</p>
+        <p class="lead-links">
+          <a class="lead-link" href="https://arxiv.org/abs/2609.36246" target="_blank" rel="noopener" aria-label="Read the OLIVE paper on arXiv"><span class="lead-link-text">Read the paper on arXiv</span> <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="lead-link" href="/olive/" aria-label="Read the OLIVE research notes"><span class="lead-link-text">Research notes</span> <span class="arr" aria-hidden="true">→</span></a>
+        </p>
+      </article>
+      <article class="lead-card reveal" style="--d:1" aria-labelledby="lead-2-t">
         <p class="lead-meta"><span class="tag tag-blue">Post-training · Google internship paper</span><span class="lead-when">Sep 2026</span></p>
         <h3 id="lead-2-t">Diverse-SFT</h3>
         <p class="lead-full">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</p>
-        <p class="lead-text" id="lead-2-d">Verified solutions are not equally useful for preparing a model for reinforcement learning. From the same pool and the same budget, choosing fine-tuning traces whose reasoning routes differ, rather than traces with similar routes, gives <strong>+16.9 points of pass@8 after RL</strong> for OLMo3-7B on synthetic environments held out from fine-tuning. The selector is rule-based, runs on CPU, and needs no model calls.</p>
+        <p class="lead-text">Verified solutions are not equally useful for preparing a model for reinforcement learning. From the same pool and the same budget, choosing fine-tuning traces whose reasoning routes differ, rather than traces with similar routes, gives <strong>+16.9 points of pass@8 after RL</strong> for OLMo3-7B on synthetic environments held out from fine-tuning. The selector is rule-based, runs on CPU, and needs no model calls.</p>
         <p class="lead-by">With Mingyuan Wu and Jinning Li.</p>
-        <span class="lead-link"><span class="lead-link-text" id="lead-2-c">Read the paper on arXiv</span> <span class="arr" aria-hidden="true">↗</span></span>
-      </a>
+        <p class="lead-links">
+          <a class="lead-link" href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener" aria-label="Read the Diverse-SFT paper on arXiv"><span class="lead-link-text">Read the paper on arXiv</span> <span class="arr" aria-hidden="true">↗</span></a>
+        </p>
+      </article>
     </div>
   </div>
 </section>
@@ -585,6 +590,14 @@
             <p class="pub-authors">Qirun Dai, Xiao Liu, Jiawei Zhang, <span class="me">Dylan Zhang</span>, Hao Peng, Chenhao Tan</p>
           </article>
           <article class="pub reveal">
+            <div class="pub-badges">
+              <span class="badge badge-pre">Preprint · Project lead</span>
+              <a class="badge badge-writeup" href="/olive/">Research notes ↗</a>
+            </div>
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2609.36246" target="_blank" rel="noopener">Learning from Teacher Continuations at Student States</a> <span class="pub-aka">(OLIVE)</span></h3>
+            <p class="pub-authors">Haojin Wang*, <span class="me">Dylan Zhang*</span>, Huaibo Chen, Suhao Yu, Yihang Sun, Zhanyang Jin, Jiaying Ye, Dianqi Li, Prasanna Sattigeri, Kamal <span class="nw">Youcef-Toumi</span>, Hao Peng <span class="eq">(*equal contribution; Dylan Zhang is project lead)</span></p>
+          </article>
+          <article class="pub reveal">
             <div class="pub-badges"><span class="badge badge-pre">Preprint · Google internship</span></div>
             <h3 class="pub-title"><a href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</a></h3>
             <p class="pub-authors"><span class="me">Dylan Zhang</span>, Mingyuan Wu, Jinning Li</p>
@@ -622,12 +635,8 @@
         <p class="yr">2025</p>
         <div class="pub-list">
           <article class="pub reveal">
-            <div class="pub-badges"><span class="badge badge-spot"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2025 · Spotlight</span></div>
-            <h3 class="pub-title"><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a></h3>
-            <p class="pub-authors"><span class="me">Dylan Zhang</span>, et al.</p>
-          </article>
-          <article class="pub reveal">
-            <h3 class="pub-title">The Best <span class="nw">Instruction-Tuning</span> Data are Those That Fit</h3>
+            <div class="pub-badges"><span class="badge badge-spot"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2025 · Spotlight</span><a class="badge badge-writeup" href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">Project page ↗</a></div>
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2502.04194" target="_blank" rel="noopener">The Best <span class="nw">Instruction-Tuning</span> Data are Those That Fit</a> <span class="pub-aka">(GRAPE)</span></h3>
             <p class="pub-authors"><span class="me">Dylan Zhang</span>, Qirun Dai, Hao Peng</p>
           </article>
           <article class="pub reveal">
@@ -744,7 +753,7 @@
         <time class="news-date" datetime="2026-09">Sep 2026</time>
         <div class="news-body">
           <span class="tag tag-violet">New · Research notes</span>
-          <p><a href="/olive/">OLIVE: Online Intervention</a> improves reasoning and agent training by learning from teacher continuations of the student’s own attempts.</p>
+          <p><a href="/olive/">OLIVE: Online Intervention</a> improves reasoning and agent training by learning from teacher continuations of the student’s own attempts. Paper: <a href="https://arxiv.org/abs/2609.36246" target="_blank" rel="noopener">Learning from Teacher Continuations at Student States</a>.</p>
         </div>
       </li>
       <li class="news-item reveal" data-cat="writing">
@@ -785,7 +794,7 @@
         <time class="news-date" datetime="2025-09">Sep 2025</time>
         <div class="news-body">
           <span class="tag tag-rose">NeurIPS 2025 Spotlight</span>
-          <p><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a> was accepted to NeurIPS 2025 as a <strong>Spotlight</strong>!&nbsp;🎉</p>
+          <p><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a> (<a href="https://arxiv.org/abs/2502.04194" target="_blank" rel="noopener">The Best <span class="nw">Instruction-Tuning</span> Data are Those That Fit</a>) was accepted to NeurIPS 2025 as a <strong>Spotlight</strong>!&nbsp;🎉</p>
         </div>
       </li>
       <li class="news-item reveal" data-cat="career">

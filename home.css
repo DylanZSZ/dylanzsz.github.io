@@ -1743,3 +1743,15 @@ a.meet-item .meet-v { color: var(--accent); }
 @media (max-width: 920px) and (max-height: 850px) {
   .menu-links a { padding: 9px 0; font-size: 1.55rem; }
 }
+
+/* headline cards hold their own links (paper + notes) */
+.lead-links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: auto; padding-top: 22px; }
+.lead-links .lead-link { margin-top: 0; padding-top: 0; min-height: 40px; }
+.lead-link:hover .lead-link-text { background-size: 100% 1px; }
+.lead-link:hover .arr { transform: translateX(5px); }
+.lead-card:hover .lead-link-text { background-size: 0 1px; }
+.lead-card:hover .lead-link:hover .lead-link-text { background-size: 100% 1px; }
+.lead-card:hover .lead-link .arr { transform: none; }
+.lead-card:hover .lead-link:hover .arr { transform: translateX(5px); }
+a.hero-meet-note { margin-left: 2px; font-weight: 500; }
+.pub-aka { font-weight: 500; color: var(--ink-3); white-space: nowrap; }
