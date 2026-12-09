@@ -1832,3 +1832,60 @@ a.hero-meet-note { margin-left: 2px; font-weight: 500; }
   .js .hire-card, .js .hire-note.is-min .hire-bubble-face { animation: none !important; }
 }
 @media print { .hire-note { display: none !important; } }
+
+/* ---------------------------------------------------------- second floating note (collaborations), bottom-left */
+.hire-note--left { --note: #c8f6dc; --note-2: #9be7bf; --note-ink: #0f2e20; --note-ink-2: #2d5a44; }
+.hire-note--left .hire-card { rotate: 2.5deg; border-radius: 3px 3px 3px 18px; }
+.hire-note--left .hire-text strong { background: linear-gradient(transparent 58%, rgba(124, 58, 237, .28) 58%); }
+.js .hire-note--left { right: auto; left: clamp(12px, 2vw, 28px); align-items: flex-start; }
+.js .hire-note--left .hire-card { transform-origin: 0 100%; animation-name: hire-bob-left; animation-duration: 5.6s; }
+@keyframes hire-bob-left { 0%, 100% { translate: 0 0; rotate: 2.5deg; } 50% { translate: 0 -6px; rotate: 1.2deg; } }
+
+/* ---------------------------------------------------------- hand-written hint: the portrait is clickable */
+.portrait-hint { display: none; }
+.portrait.can-play .portrait-hint {
+  display: flex; align-items: flex-start; gap: 4px;
+  position: absolute; z-index: 5; left: 26px; top: -44px; margin: 0;
+  font-family: "Caveat", "Bradley Hand", "Segoe Print", cursive; font-weight: 700; font-size: 27px; line-height: 1;
+  color: var(--accent); white-space: nowrap; pointer-events: none;
+  rotate: -3deg; transform-origin: 0 100%;
+  animation: hint-nudge 2.6s ease-in-out infinite;
+}
+.ph-arrow { flex: 0 0 auto; width: 44px; height: 52px; margin-top: 8px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ph-text { display: none; padding-top: 2px; }
+.portrait:not([data-motion]) .ph-idle, .portrait[data-motion="idle"] .ph-idle,
+.portrait[data-motion="spin"] .ph-spin,
+.portrait[data-motion="fly"] .ph-fly, .portrait[data-motion="return"] .ph-fly { display: inline; }
+.portrait[data-motion="spin"] .ph-arrow, .portrait[data-motion="fly"] .ph-arrow, .portrait[data-motion="return"] .ph-arrow { visibility: hidden; }
+@keyframes hint-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
+@media (max-width: 700px) {
+  .portrait.can-play .portrait-hint {
+    position: static; grid-column: 1 / -1; margin: -8px 0 0 30px; font-size: 23px; rotate: -1.5deg; white-space: normal;
+  }
+  .ph-arrow { width: 32px; height: 38px; margin-top: -14px; scale: 1 -1; }
+  .ph-text { padding-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .portrait.can-play .portrait-hint { animation: none !important; } }
+@media print { .portrait-hint { display: none !important; } }
+
+/* ---------------------------------------------------------- posters */
+.poster-grid { display: grid; grid-template-columns: 2.15fr 1fr; gap: var(--gap); margin-top: 18px; max-width: 1040px; }
+.poster-card {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  background: var(--raised); color: var(--ink); border: 1px solid var(--rule-2); border-radius: 6px;
+  transition: translate .6s var(--ease-out), box-shadow .6s var(--ease-out), border-color .3s ease;
+}
+.poster-card:hover { translate: 0 -5px; box-shadow: var(--shadow-lg); border-color: var(--accent-line); }
+.poster-thumb { display: block; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+.poster-thumb img { display: block; width: 100%; height: auto; }
+.poster-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
+.poster-k { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.poster-t { font-size: 1.12rem; font-weight: 600; line-height: 1.3; letter-spacing: -.012em; text-wrap: balance; }
+.poster-w { font-size: 14.5px; color: var(--ink-2); }
+.poster-open { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; font-size: 14.5px; font-weight: 600; color: var(--accent); }
+@media (max-width: 760px) { .poster-grid { grid-template-columns: 1fr; } }
+/* room for the hand-written hint between the headline and the portrait */
+@media (min-width: 701px) { .hero-title { margin-bottom: clamp(52px, 4.8vw, 66px); } }
+@media (min-width: 701px) and (max-width: 1100px) {
+  .portrait.can-play .portrait-hint { font-size: 24px; top: -40px; left: 20px; rotate: -2deg; }
+}

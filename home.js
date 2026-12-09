@@ -195,6 +195,7 @@
     function setState(next) {
       state = next;
       button.dataset.motion = next;
+      portrait.dataset.motion = next;   // drives the hand-written hint next to the portrait
       var action = next === 'idle' ? 'Spin Dylan’s portrait' : next === 'spin'
         ? 'Let Dylan’s portrait fly' : 'Return Dylan’s portrait home';
       button.setAttribute('aria-label', action);
@@ -221,6 +222,7 @@
     function syncAvailable() {
       if (motion.matches || photo.naturalWidth === 0) land();
       button.disabled = motion.matches || photo.naturalWidth === 0;
+      portrait.classList.toggle('can-play', !button.disabled);
       if (motion.matches) button.title = 'Portrait animation is off with reduced motion';
       else setState(state);
     }
@@ -417,29 +419,48 @@
     });
   }
 
-  // ---------------------------------------------------------------- floating "hire me" note
-  // Open by default on wide screens, folded into a bubble on phones; the choice is kept for the visit.
-  var hire = document.getElementById('hire-note');
-  if (hire) {
-    var hireBubble = hire.querySelector('.hire-bubble');
-    var hireClose = hire.querySelector('.hire-close');
-    var HIRE_KEY = 'dz-hire-note';
+  // ---------------------------------------------------------------- floating sticky notes
+  // Each note can be folded into a bubble and reopened; the choice is kept for the visit.
+  // Default: open on wide screens (1100 px and up), folded on phones and tablets. A note marked data-after-hero stays folded
+  // while the hero (and the portrait it would cover) is on screen, unless the window is very wide.
+  $$('.hire-note').forEach(function (note, index) {
+    var bubble = note.querySelector('.hire-bubble');
+    var close = note.querySelector('.hire-close');
+    var key = 'dz-note-' + (note.getAttribute('data-note') || index);
     var saved = null;
-    try { saved = sessionStorage.getItem(HIRE_KEY); } catch (e) { /* storage unavailable: use the default */ }
-    var setHire = function (min, remember, moveFocus) {
-      hire.classList.toggle('is-min', min);
-      if (hireBubble) hireBubble.setAttribute('aria-expanded', String(!min));
-      if (remember) { try { sessionStorage.setItem(HIRE_KEY, min ? 'min' : 'open'); } catch (e) { /* not remembered, still works */ } }
-      if (moveFocus) { var t = min ? hireBubble : hireClose; if (t) t.focus(); }
+    try { saved = sessionStorage.getItem(key); } catch (e) { /* storage unavailable: use the default */ }
+    var chosen = !!saved;
+    var setNote = function (min, byUser) {
+      note.classList.toggle('is-min', min);
+      if (bubble) bubble.setAttribute('aria-expanded', String(!min));
+      if (byUser) {
+        chosen = true;
+        try { sessionStorage.setItem(key, min ? 'min' : 'open'); } catch (e) { /* not remembered, still works */ }
+        var target = min ? bubble : close;
+        if (target) target.focus();
+      }
     };
-    if (hireBubble) { hireBubble.hidden = false; hireBubble.addEventListener('click', function () { setHire(false, true, true); }); }
-    if (hireClose) { hireClose.hidden = false; hireClose.addEventListener('click', function () { setHire(true, true, true); }); }
-    hire.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !hire.classList.contains('is-min')) setHire(true, true, true);
+    if (bubble) { bubble.hidden = false; bubble.addEventListener('click', function () { setNote(false, true); }); }
+    if (close) { close.hidden = false; close.addEventListener('click', function () { setNote(true, true); }); }
+    note.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !note.classList.contains('is-min')) setNote(true, true);
     });
-    setHire(saved ? saved === 'min' : mq('(max-width: 700px)').matches, false, false);
-    // let the first screen read cleanly, then slide the note in
-    window.setTimeout(function () { hire.classList.add('is-ready'); }, reduceMotion ? 0 : 2200);
-  }
+    var phone = mq('(max-width: 1099px)').matches;   // phones and tablets: start folded so the note never hides the text
+    if (saved) {
+      setNote(saved === 'min', false);
+    } else if (note.hasAttribute('data-after-hero') && !mq('(min-width: 1700px)').matches) {
+      setNote(true, false);
+      var hero = document.getElementById('top');
+      if (!phone && hasIO && hero) {
+        new IntersectionObserver(function (entries) {
+          if (!chosen) setNote(entries[0].isIntersecting, false);
+        }, { threshold: 0 }).observe(hero);
+      }
+    } else {
+      setNote(phone, false);
+    }
+    // let the first screen read cleanly, then slide the notes in one after the other
+    window.setTimeout(function () { note.classList.add('is-ready'); }, reduceMotion ? 0 : 2200 + index * 900);
+  });
 })();
 
