@@ -71,6 +71,10 @@
     var sec = id && document.getElementById(id);
     if (sec && sections.indexOf(sec) === -1) sections.push(sec);
   });
+  // Sections with no nav link (hero, research demos) clear the highlight instead of leaving a stale one.
+  $$('#top, main > section[id]').forEach(function (sec) {
+    if (sections.indexOf(sec) === -1) sections.push(sec);
+  });
   function setActive(id) {
     navLinks.forEach(function (a) {
       var on = a.getAttribute('href') === '#' + id;

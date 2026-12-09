@@ -11,13 +11,13 @@
 <meta property="og:title" content="Dylan Zhang — Ph.D. Student @ UIUC">
 <meta property="og:description" content="Post-training of language models: the data, algorithms, and agents that make models generalize, reason, and discover.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160f20'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23f3ede4'%3EDZ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160f20'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,-apple-system,Helvetica,Arial,sans-serif' font-weight='700' font-size='30' letter-spacing='-1' fill='%23f3ede4'%3EDZ%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=20261209">
 <script>
   // Progressive enhancement flag + theme restore (runs before first paint).
   (function () {
@@ -43,12 +43,13 @@
       <span class="brand-name">Dylan Zhang</span>
     </a>
     <div class="nav-links">
+      <a class="nav-hot" href="#neurips">NeurIPS</a>
       <a href="#highlights">Highlights</a>
       <a href="#experience">Experience</a>
-      <a href="#vision">Vision</a>
-      <a href="#news">News</a>
-      <a href="#writing">Writing</a>
       <a href="#publications">Publications</a>
+      <a href="#news">News</a>
+      <a href="#vision">Vision</a>
+      <a href="#writing">Writing</a>
       <a href="#people">People</a>
       <a href="#contact">Contact</a>
     </div>
@@ -70,14 +71,16 @@
 <nav class="menu" id="site-menu" aria-label="Site menu">
   <div class="menu-inner">
     <ol class="menu-links">
-      <li><a href="#highlights"><span class="menu-n" aria-hidden="true">01</span>Highlights</a></li>
-      <li><a href="#experience"><span class="menu-n" aria-hidden="true">02</span>Experience</a></li>
-      <li><a href="#vision"><span class="menu-n" aria-hidden="true">03</span>Research vision</a></li>
-      <li><a href="#news"><span class="menu-n" aria-hidden="true">04</span>News</a></li>
-      <li><a href="#writing"><span class="menu-n" aria-hidden="true">05</span>Write-ups</a></li>
-      <li><a href="#publications"><span class="menu-n" aria-hidden="true">06</span>Publications</a></li>
-      <li><a href="#people"><span class="menu-n" aria-hidden="true">07</span>People</a></li>
-      <li><a href="#contact"><span class="menu-n" aria-hidden="true">08</span>Contact</a></li>
+      <li><a href="#new-research"><span class="menu-n" aria-hidden="true">01</span>New research</a></li>
+      <li><a href="#neurips"><span class="menu-n" aria-hidden="true">02</span>NeurIPS 2026</a></li>
+      <li><a href="#highlights"><span class="menu-n" aria-hidden="true">03</span>Highlights</a></li>
+      <li><a href="#experience"><span class="menu-n" aria-hidden="true">04</span>Experience</a></li>
+      <li><a href="#publications"><span class="menu-n" aria-hidden="true">05</span>Publications</a></li>
+      <li><a href="#news"><span class="menu-n" aria-hidden="true">06</span>News</a></li>
+      <li><a href="#vision"><span class="menu-n" aria-hidden="true">07</span>Research vision</a></li>
+      <li><a href="#writing"><span class="menu-n" aria-hidden="true">08</span>Write-ups</a></li>
+      <li><a href="#people"><span class="menu-n" aria-hidden="true">09</span>People</a></li>
+      <li><a href="#contact"><span class="menu-n" aria-hidden="true">10</span>Contact</a></li>
     </ol>
     <p class="menu-foot">
       <a href="mailto:shizhuo2@illinois.edu">shizhuo2@illinois.edu</a>
@@ -92,7 +95,10 @@
   <div class="wrap hero-wrap">
     <div class="dateline">
       <p class="eyebrow"><span class="nw">Ph.D. @ UIUC</span> <span class="sep" aria-hidden="true">/</span> <span class="nw">Language-model post-training</span></p>
-      <p class="hero-badge"><span class="blip" aria-hidden="true"></span> Open to Spring 2027 opportunities</p>
+      <div class="hero-badges">
+        <a class="hero-badge hero-badge--event" href="#neurips"><span class="blip" aria-hidden="true"></span> At NeurIPS 2026 in Atlanta · come say hi <span class="arr" aria-hidden="true">↓</span></a>
+        <p class="hero-badge"><span class="blip" aria-hidden="true"></span> Open to Spring 2027 opportunities</p>
+      </div>
     </div>
 
     <h1 class="hero-title">
@@ -140,12 +146,36 @@
           <a class="btn" href="https://x.com/dylan_works_" target="_blank" rel="noopener"><svg class="i-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg> Twitter</a>
           <a class="btn" href="mailto:shizhuo2@illinois.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
         </div>
+        <div class="hero-meet">
+          <i class="fa-solid fa-location-dot hero-meet-ico" aria-hidden="true"></i>
+          <div class="hero-meet-body">
+            <p class="hero-meet-lead"><strong>I’m presenting our papers at NeurIPS 2026 in Atlanta, <span class="nw">Dec&nbsp;9–13.</span> Come say hi!</strong> <a href="#find-me">Where to find me&nbsp;↓</a></p>
+            <p class="hero-meet-k">Accepted at NeurIPS 2026</p>
+            <ul class="hero-meet-list">
+              <li><a href="https://arxiv.org/abs/2605.12978" target="_blank" rel="noopener">Useful Memories Become Faulty When Continuously Updated by LLMs</a> <span class="hero-meet-note">poster, Wed</span></li>
+              <li><a href="https://arxiv.org/abs/2605.24873" target="_blank" rel="noopener">Towards a Universal Causal Reasoner</a> <span class="hero-meet-note">Spotlight · poster, Thu</span></li>
+              <li><a href="https://arxiv.org/abs/2611.08755" target="_blank" rel="noopener">AtariBench</a> <span class="hero-meet-note">Evaluations &amp; Datasets track</span></li>
+            </ul>
+            <p class="hero-meet-k">New research, come ask me</p>
+            <ul class="hero-meet-list hero-meet-list--row">
+              <li><a href="/olive/">OLIVE</a></li>
+              <li><a href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener">Diverse-SFT</a></li>
+            </ul>
+          </div>
+        </div>
         <p class="hero-demo-link"><a href="#research-playground">Watch the research</a><span>Six visual demonstrations.</span></p>
       </div>
 
       <aside class="hero-glance" aria-labelledby="glance-title">
         <p class="label" id="glance-title">At a glance</p>
         <dl class="glance">
+          <div class="glance-row glance-row--event">
+            <dt>This week</dt>
+            <dd>
+              <a class="glance-link" href="#find-me"><strong>Presenting</strong> at NeurIPS 2026</a>
+              <span class="glance-meta">Atlanta · Dec 9–13 · come say hi</span>
+            </dd>
+          </div>
           <div class="glance-row">
             <dt>Now</dt>
             <dd>
@@ -177,18 +207,174 @@
 
 <main id="main">
 
-<section id="research-playground" class="research-playground" aria-label="Research demonstrations">
+<!-- ===================== NEW RESEARCH (headline) ===================== -->
+<section id="new-research" class="section now" aria-labelledby="new-title">
   <div class="wrap">
-    <research-demo home><p>See the research demonstrations, or <a href="#writing">explore the project write-ups</a>.</p></research-demo>
+    <header class="sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">01</span><span class="kicker">New research</span></div>
+      <h2 class="sec-title" id="new-title">Our newest work: OLIVE and <span class="nw">Diverse-SFT.</span> <em>Come chat with me.</em></h2>
+      <p class="sec-dek">Two new projects on post-training. You’re very welcome to come chat with me about either one, or about <a class="tx-link" href="#find-me">our accepted NeurIPS papers</a>: find me at <a class="tx-link" href="#neurips">NeurIPS in Atlanta</a> this week, or reach me by <a class="tx-link" href="mailto:shizhuo2@illinois.edu">email</a> or on <a class="tx-link" href="https://x.com/dylan_works_" target="_blank" rel="noopener">Twitter</a>.</p>
+    </header>
+
+    <div class="lead-grid">
+      <a class="lead-card reveal" href="/olive/" aria-labelledby="lead-1-t lead-1-c" aria-describedby="lead-1-d">
+        <p class="lead-meta"><span class="tag tag-violet">Post-training · Research notes</span><span class="lead-when">Sep 2026</span></p>
+        <h3 id="lead-1-t">OLIVE</h3>
+        <p class="lead-full">Online Intervention</p>
+        <p class="lead-text" id="lead-1-d">Let the student try, have a stronger teacher continue from there, and train on what the teacher does next. On 18 reasoning environments it <strong>more than doubles a small student’s average accuracy</strong> (3.3% to 7.8%), and it raises agent success in all five interactive environments we tested.</p>
+        <p class="lead-by">With Haojin Wang and collaborators at MIT, the MIT-IBM Watson Lab, UPenn, and UW.</p>
+        <span class="lead-link"><span class="lead-link-text" id="lead-1-c">Read the research notes</span> <span class="arr" aria-hidden="true">→</span></span>
+      </a>
+      <a class="lead-card reveal" style="--d:1" href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener" aria-labelledby="lead-2-t lead-2-c" aria-describedby="lead-2-d">
+        <p class="lead-meta"><span class="tag tag-blue">Post-training · Google internship paper</span><span class="lead-when">Sep 2026</span></p>
+        <h3 id="lead-2-t">Diverse-SFT</h3>
+        <p class="lead-full">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</p>
+        <p class="lead-text" id="lead-2-d">Verified solutions are not equally useful for preparing a model for reinforcement learning. From the same pool and the same budget, choosing fine-tuning traces whose reasoning routes differ, rather than traces with similar routes, gives <strong>+16.9 points of pass@8 after RL</strong> for OLMo3-7B on synthetic environments held out from fine-tuning. The selector is rule-based, runs on CPU, and needs no model calls.</p>
+        <p class="lead-by">With Mingyuan Wu and Jinning Li.</p>
+        <span class="lead-link"><span class="lead-link-text" id="lead-2-c">Read the paper on arXiv</span> <span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+    </div>
   </div>
 </section>
 
+<!-- ===================== NEURIPS 2026 · ATLANTA ===================== -->
+<section id="neurips" class="section now" aria-labelledby="neurips-title">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">02</span><span class="kicker">NeurIPS 2026 · Atlanta · <span class="nw">Dec 9–13</span></span></div>
+      <h2 class="sec-title" id="neurips-title">I’m presenting our papers at NeurIPS in Atlanta. <em>Come say hi!</em></h2>
+      <p class="sec-dek">I’m at <strong>NeurIPS 2026 in Atlanta</strong> (<span class="nw">Dec 9–13</span>) with two main-conference posters and several workshop papers. Everyone is welcome: stop by a poster, or send me a message and we’ll find a time to talk.</p>
+    </header>
+
+    <div class="meet reveal" role="group" aria-label="How to reach me at NeurIPS">
+      <a class="meet-item" href="https://neurips.cc/Conferences/2026/Atlanta-AtTheConference" target="_blank" rel="noopener">
+        <span class="meet-ico" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+        <span class="meet-copy"><span class="meet-k">Where</span><span class="meet-v">Georgia World Congress Center</span><span class="meet-s">Atlanta, GA · Dec 9–13, 2026</span></span>
+      </a>
+      <a class="meet-item" href="mailto:shizhuo2@illinois.edu">
+        <span class="meet-ico" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+        <span class="meet-copy"><span class="meet-k">Email</span><span class="meet-v">shizhuo2@illinois.edu</span><span class="meet-s">Happy to set up a time to meet</span></span>
+      </a>
+      <a class="meet-item" href="https://x.com/dylan_works_" target="_blank" rel="noopener">
+        <span class="meet-ico" aria-hidden="true"><svg class="i-x" viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+        <span class="meet-copy"><span class="meet-k">Twitter / X</span><span class="meet-v">@dylan_works_</span><span class="meet-s">Say hi or send a message</span></span>
+      </a>
+    </div>
+
+    <div class="sched now-anchor reveal" id="find-me">
+      <h3 class="sched-head">Where to find me in Atlanta</h3>
+      <ol class="sched-list">
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Wed, Dec 9</span><span class="sched-time">4:30 – 7:30 PM EST</span><span class="sched-kind">Main conference poster</span></p>
+          <div class="sched-main">
+            <p class="sched-title"><a href="https://neurips.cc/virtual/2026/poster/148715" target="_blank" rel="noopener">Useful Memories Become Faulty When Continuously Updated by LLMs</a></p>
+            <p class="sched-where"><span class="sched-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Hall C1 · Poster #A1013</span><span>Poster Session 2</span></p>
+            <p class="sched-links"><a aria-label="Paper: Useful Memories Become Faulty When Continuously Updated by LLMs" href="https://arxiv.org/abs/2605.12978" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="NeurIPS page: Useful Memories Become Faulty When Continuously Updated by LLMs" href="https://neurips.cc/virtual/2026/poster/148715" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>NeurIPS page</a><a aria-label="Interactive write-up: Useful Memories Become Faulty When Continuously Updated by LLMs" href="/faulty-memory/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Interactive write-up</a></p>
+          </div>
+        </li>
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Thu, Dec 10</span><span class="sched-time">10:00 AM – 1:00 PM EST</span><span class="sched-kind">Main conference poster</span></p>
+          <div class="sched-main">
+            <p class="sched-title"><a href="https://neurips.cc/virtual/2026/poster/153248" target="_blank" rel="noopener">Towards a Universal Causal Reasoner</a></p>
+            <p class="sched-where"><span class="sched-chip sched-chip--spot"><i class="fa-solid fa-star" aria-hidden="true"></i>Spotlight</span><span class="sched-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Hall C1 · Poster #A216</span><span>Poster Session 3</span></p>
+            <p class="sched-links"><a aria-label="Paper: Towards a Universal Causal Reasoner" href="https://arxiv.org/abs/2605.24873" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="NeurIPS page: Towards a Universal Causal Reasoner" href="https://neurips.cc/virtual/2026/poster/153248" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>NeurIPS page</a></p>
+          </div>
+        </li>
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Sat, Dec 12</span><span class="sched-time">8:00 AM – 5:00 PM EST</span><span class="sched-kind">Workshop</span></p>
+          <div class="sched-main">
+            <p class="sched-title"><a href="https://neurips.cc/virtual/2026/workshop/137572" target="_blank" rel="noopener">The Third Workshop on <span class="nw">Long-Context</span> Foundation Models</a></p>
+            <p class="sched-where"><span class="sched-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Room C105–C106</span></p>
+            <p class="sched-papers-k">Our paper here</p>
+            <ul class="sched-papers">
+              <li><span class="p-t">Agent Online Learning Beyond Memory</span>
+                <p class="sched-links"><a aria-label="Paper: Agent Online Learning Beyond Memory (Long-Context Foundation Models workshop)" href="https://openreview.net/forum?id=ZsATUr0EZ0" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="NeurIPS page: Agent Online Learning Beyond Memory (Long-Context Foundation Models workshop)" href="https://neurips.cc/virtual/2026/173770" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>NeurIPS page</a></p></li>
+            </ul>
+          </div>
+        </li>
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Sun, Dec 13</span><span class="sched-time">8:00 AM – 5:00 PM EST</span><span class="sched-kind">Workshop</span></p>
+          <div class="sched-main">
+            <p class="sched-title"><a href="https://neurips.cc/virtual/2026/workshop/137581" target="_blank" rel="noopener">Workshop on Evaluation of Interactive Agents</a></p>
+            <p class="sched-where"><span class="sched-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Room C208–C209</span><a class="tx-link" href="https://eval-interactive-agents-workshop.github.io/" target="_blank" rel="noopener">Workshop site ↗</a></p>
+            <p class="sched-papers-k">Our papers here</p>
+            <ul class="sched-papers">
+              <li><span class="p-t">CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists</span>
+                <p class="sched-links"><a aria-label="Paper: CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists" href="https://arxiv.org/abs/2605.26029" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="Interactive write-up: CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists" href="/causal-lab-benchmark/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Interactive write-up</a></p></li>
+              <li><span class="p-t">Useful Memories Become Faulty When Continuously Updated by LLMs</span>
+                <p class="sched-links"><a aria-label="Paper: Useful Memories Become Faulty When Continuously Updated by LLMs" href="https://arxiv.org/abs/2605.12978" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="Interactive write-up: Useful Memories Become Faulty When Continuously Updated by LLMs" href="/faulty-memory/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Interactive write-up</a></p></li>
+            </ul>
+          </div>
+        </li>
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Sun, Dec 13</span><span class="sched-time">8:00 AM – 5:00 PM EST</span><span class="sched-kind">Workshop</span></p>
+          <div class="sched-main">
+            <p class="sched-title"><a href="https://neurips.cc/virtual/2026/workshop/137557" target="_blank" rel="noopener">The Agentic Web: Networked, <span class="nw">Continually-Adapting</span> Agent Ecosystems</a></p>
+            <p class="sched-where"><span class="sched-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Room C102</span></p>
+            <p class="sched-papers-k">Our paper here</p>
+            <ul class="sched-papers">
+              <li><span class="p-t">Useful Memories Become Faulty When Continuously Updated by LLMs</span>
+                <p class="sched-links"><a aria-label="Paper: Useful Memories Become Faulty When Continuously Updated by LLMs" href="https://arxiv.org/abs/2605.12978" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="Interactive write-up: Useful Memories Become Faulty When Continuously Updated by LLMs" href="/faulty-memory/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Interactive write-up</a></p></li>
+            </ul>
+          </div>
+        </li>
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Sun, Dec 13</span><span class="sched-time">8:00 AM – 5:00 PM EST</span><span class="sched-kind">Workshop</span></p>
+          <div class="sched-main">
+            <p class="sched-title"><a href="https://neurips.cc/virtual/2026/workshop/137567" target="_blank" rel="noopener">Workshop on Towards <span class="nw">Test-Time</span> Continual Learning Agents</a></p>
+            <p class="sched-where"><span class="sched-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Hall C3</span></p>
+            <p class="sched-papers-k">Our papers here</p>
+            <ul class="sched-papers">
+              <li><span class="p-t">Useful Memories Become Faulty When Continuously Updated by LLMs</span>
+                <p class="sched-links"><a aria-label="Paper: Useful Memories Become Faulty When Continuously Updated by LLMs" href="https://arxiv.org/abs/2605.12978" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="Interactive write-up: Useful Memories Become Faulty When Continuously Updated by LLMs" href="/faulty-memory/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Interactive write-up</a></p></li>
+              <li><span class="p-t">Agent Online Learning Beyond Memory</span>
+                <p class="sched-links"><a aria-label="Paper: Agent Online Learning Beyond Memory (Test-Time Continual Learning Agents workshop)" href="https://openreview.net/forum?id=LtrVQShaq7" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="NeurIPS page: Agent Online Learning Beyond Memory (Test-Time Continual Learning Agents workshop)" href="https://neurips.cc/virtual/2026/165632" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>NeurIPS page</a></p></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <p class="sched-note">Times are Atlanta local time (EST). Workshop rows show the full workshop hours; the poster slots inside each workshop are set by its organizers.</p>
+    </div>
+
+    <div class="sched sched--away reveal">
+      <h3 class="sched-head">Also at NeurIPS 2026 in Sydney and Paris</h3>
+      <ol class="sched-list">
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Sydney</span><span class="sched-time">Tue, Dec 8</span><span class="sched-time">5:00 – 8:00 PM AEDT</span><span class="sched-kind">Main conference poster</span></p>
+          <div class="sched-main">
+            <p class="sched-title"><a href="https://neurips.cc/virtual/2026/poster/139638" target="_blank" rel="noopener">AtariBench: Evaluating Spatiotemporal Reasoning of <span class="nw">Vision-Language</span> Models in Atari Gameplay</a></p>
+            <p class="sched-where"><span class="sched-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Hall 1–4 · Poster #S1617</span><span>Sydney Poster Session 2 · with Google DeepMind</span></p>
+            <p class="sched-links"><a aria-label="Paper: AtariBench: Evaluating Spatiotemporal Reasoning of Vision-Language Models in Atari Gameplay" href="https://arxiv.org/abs/2611.08755" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Paper</a><a aria-label="NeurIPS page: AtariBench: Evaluating Spatiotemporal Reasoning of Vision-Language Models in Atari Gameplay" href="https://neurips.cc/virtual/2026/poster/139638" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>NeurIPS page</a></p>
+          </div>
+        </li>
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Sydney</span><span class="sched-time">Sat, Dec 12</span><span class="sched-time">8:00 AM – 5:00 PM AEDT</span><span class="sched-kind">Workshops</span></p>
+          <div class="sched-main">
+            <ul class="sched-papers" style="margin-top:0">
+              <li><span class="p-t">CausaLab</span> at <a class="tx-link" href="https://neurips.cc/virtual/2026/workshop/137488" target="_blank" rel="noopener">Who Verifies the Agents? Toward Reliable Agent Development</a></li>
+              <li><span class="p-t">Useful Memories Become Faulty</span> at <a class="tx-link" href="https://neurips.cc/virtual/2026/workshop/137501" target="_blank" rel="noopener">Continual Learning in the Era of Foundation Models and Embodied Agents</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="sched-item">
+          <p class="sched-when"><span class="sched-day">Paris</span><span class="sched-kind">Workshop</span></p>
+          <div class="sched-main">
+            <ul class="sched-papers" style="margin-top:0">
+              <li><span class="p-t">CausaLab</span> at AIDaR: AI Data Readiness for Scientific Discovery · Palais des congrès, Room 352A (posters in Hall Neuilly)</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <p class="sched-note">Sydney rows show Sydney local time (AEDT), 16 hours ahead of Atlanta.</p>
+    </div>
+  </div>
+</section>
 
 <!-- ===================== HIGHLIGHTS ===================== -->
 <section id="highlights" class="section highlights" aria-labelledby="highlights-title">
   <div class="wrap">
     <header class="sec-head reveal">
-      <div class="sec-meta"><span class="sec-num" aria-hidden="true">01</span><span class="kicker">Highlights</span></div>
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">03</span><span class="kicker">Highlights</span></div>
       <h2 class="sec-title" id="highlights-title">Recognition &amp; <em>milestones</em></h2>
     </header>
 
@@ -244,7 +430,7 @@
             <span class="honour-year">2026</span>
             <div class="honour-body">
               <p class="honour-venue"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2026 · Spotlight</p>
-              <p class="honour-title"><span class="q">Towards a Universal Causal Reasoner</span></p>
+              <p class="honour-title"><a href="https://arxiv.org/abs/2605.24873" target="_blank" rel="noopener"><span class="q">Towards a Universal Causal Reasoner</span><span class="arrow" aria-hidden="true">↗</span></a></p>
             </div>
           </li>
           <li class="honour">
@@ -283,8 +469,8 @@
         <li class="run-item">
           <span class="run-n" aria-hidden="true">02</span>
           <span class="run-venue">NeurIPS 2026 · Evaluations &amp; Datasets Track</span>
-          <span class="run-title">Evaluating Spatiotemporal Reasoning of <span class="nw">Vision-Language</span> Models in Atari Gameplay</span>
-          <span class="run-links"><span class="run-with">with Google DeepMind</span></span>
+          <span class="run-title"><a href="https://arxiv.org/abs/2611.08755" target="_blank" rel="noopener">AtariBench: Evaluating Spatiotemporal Reasoning of <span class="nw">Vision-Language</span> Models in Atari Gameplay</a></span>
+          <span class="run-links"><span class="run-with">with Google DeepMind</span><a href="https://arxiv.org/abs/2611.08755" target="_blank" rel="noopener">arXiv</a></span>
         </li>
         <li class="run-item">
           <span class="run-n" aria-hidden="true">03</span>
@@ -307,7 +493,7 @@
 <section id="experience" class="section" aria-labelledby="experience-title">
   <div class="wrap split">
     <header class="split-aside sec-head reveal">
-      <div class="sec-meta"><span class="sec-num" aria-hidden="true">02</span><span class="kicker">Experience</span></div>
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">04</span><span class="kicker">Experience</span></div>
       <h2 class="sec-title" id="experience-title">Where I’ve <em>worked</em></h2>
       <p class="sec-dek">Industry roles and doctoral research.</p>
       <nav class="jump" aria-label="Experience sections">
@@ -373,59 +559,126 @@
   </div>
 </section>
 
-<!-- ===================== RESEARCH VISION ===================== -->
-<section id="vision" class="section vision" aria-labelledby="vision-title">
-  <div class="vision-glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <div class="sec-meta"><span class="sec-num" aria-hidden="true">03</span><h2 class="kicker" id="vision-title">Research vision</h2></div>
+<!-- ===================== PUBLICATIONS ===================== -->
+<section id="publications" class="section" aria-labelledby="pubs-title">
+  <div class="wrap split">
+    <header class="split-aside sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">05</span><span class="kicker">Selected works</span></div>
+      <h2 class="sec-title" id="pubs-title">Publications</h2>
+      <p class="sec-dek prose">Newest year first. More on <a href="https://scholar.google.com/citations?hl=en&amp;user=bqrq-HUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      <nav class="jump jump--years" aria-label="Publications by year">
+        <a href="#pubs-2026">2026<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#pubs-2025">2025<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#pubs-2024">2024<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#pubs-2023">2023<span class="jump-arr" aria-hidden="true">↓</span></a>
+        <a href="#pubs-2021">2021<span class="jump-arr" aria-hidden="true">↓</span></a>
+      </nav>
     </header>
 
-    <div class="vision-lede-wrap reveal">
-      <span class="quote-mark" aria-hidden="true">“</span>
-      <p class="vision-lede">
-        I want language models that don't just <strong>recall</strong> what we know, but help <span class="em">discover what we don't.</span>
-      </p>
-    </div>
+    <div class="split-body pubs">
+      <div class="pub-year" id="pubs-2026">
+        <p class="yr">2026</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <div class="pub-badges"><span class="badge badge-spot"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2026 · Spotlight</span></div>
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2605.24873" target="_blank" rel="noopener">Towards a Universal Causal Reasoner</a></h3>
+            <p class="pub-authors">Qirun Dai, Xiao Liu, Jiawei Zhang, <span class="me">Dylan Zhang</span>, Hao Peng, Chenhao Tan</p>
+          </article>
+          <article class="pub reveal">
+            <div class="pub-badges"><span class="badge badge-pre">Preprint · Google internship</span></div>
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</a></h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Mingyuan Wu, Jinning Li</p>
+          </article>
+          <article class="pub reveal">
+            <div class="pub-badges">
+              <span class="badge badge-pre">Preprint · NeurIPS 2026 workshops</span>
+              <a class="badge badge-writeup" href="/causal-lab-benchmark/">Interactive write-up ↗</a>
+            </div>
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2605.26029" target="_blank" rel="noopener">CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists</a></h3>
+            <p class="pub-authors">Junlin Yang*, <span class="me">Dylan Zhang*</span>, Xiangchen Song, Qirun Dai, Xiao Liu, Yuen Chen, Aniket Vashishtha, Jing Shi, Chenhao Tan, Hao Peng <span class="eq">(*equal contribution, project leads)</span></p>
+          </article>
+          <article class="pub reveal">
+            <div class="pub-badges">
+              <span class="badge badge-venue">NeurIPS 2026</span>
+              <a class="badge badge-writeup" href="/faulty-memory/">Interactive write-up ↗</a>
+            </div>
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2605.12978" target="_blank" rel="noopener">Useful Memories Become Faulty When Continuously Updated by LLMs</a></h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Yanshan Lin, Zhengkun Wu, Yihang Sun, Bingxuan Li, Dianqi Li, Hao Peng</p>
+          </article>
+          <article class="pub reveal">
+            <div class="pub-badges"><span class="badge badge-venue">NeurIPS 2026 · Evaluations &amp; Datasets</span></div>
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.08755" target="_blank" rel="noopener">AtariBench: Evaluating Spatiotemporal Reasoning of <span class="nw">Vision-Language</span> Models in Atari Gameplay</a></h3>
+            <p class="pub-authors">Mingjia Huo, Yao Fu, Bo Chang, Yaqing Wang, Dawei Zhu, <span class="me">Dylan Zhang</span>, Xinyang Yi, Lichan Hong, Ed H. Chi, Hao Zhang, Jiaxi Tang</p>
+          </article>
+          <article class="pub reveal">
+            <div class="pub-badges"><span class="badge badge-venue">ICML 2026</span></div>
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2602.01058" target="_blank" rel="noopener">Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</a></h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Yufeng Xu, Haojin Wang, Qingzhi Chen, Hao Peng</p>
+          </article>
+        </div>
+      </div>
 
-    <div class="vision-body reveal">
-      <p>
-        My research is on the <strong>post-training</strong> of language models — the data and algorithms that turn a pretrained model into a capable, reliable reasoner and agent. I work from a data-centric view: much of what looks like a modeling problem is really a question of <em>which</em> experience a model learns from, and <em>how</em>.
-      </p>
-      <p>
-        That lens runs through my work. I've shown that instruction <strong>diversity</strong> — not sheer volume — drives generalization; that the best supervised fine-tuning <strong>prepares a model for reinforcement learning</strong> rather than merely imitating it; and that self-improving agents can quietly <strong>corrupt their own memory</strong> as they accumulate experience. The connecting thread is understanding the mechanisms behind generalization well enough to engineer it.
-      </p>
-      <p>
-        Looking forward, I'm most excited about agents that move from <em>recalling</em> knowledge to <em>discovering</em> it: offline-to-online RL, incentivizing proactive reasoning for knowledge discovery, and foundation-model agents that can be dropped into a novel environment and learn it by experiment. The next frontier for post-training, I believe, is building models that <strong>extend</strong> the frontier of human knowledge — not just compress it.
-      </p>
-    </div>
+      <div class="pub-year" id="pubs-2025">
+        <p class="yr">2025</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <div class="pub-badges"><span class="badge badge-spot"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2025 · Spotlight</span></div>
+            <h3 class="pub-title"><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a></h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, et al.</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title">The Best <span class="nw">Instruction-Tuning</span> Data are Those That Fit</h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Qirun Dai, Hao Peng</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title">Improving <span class="nw">Influence-based</span> Instruction Tuning Data Selection for Balanced Learning of Diverse Capabilities</h3>
+            <p class="pub-authors">Qirun Dai, <span class="me">Dylan Zhang</span>, Jiaqi W. Ma, Hao Peng</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title"><span class="nw">Entropy-Regularized</span> Process Reward Model</h3>
+            <p class="pub-authors">Hanning Zhang*, Pengcheng Wang*, Shizhe Diao*, Yong Lin, Rui Pan, <span class="me">Dylan Zhang</span>, Pavlo Molchanov, Tong Zhang</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title">ScaleBiO: Scalable Bilevel Optimization for LLM Data Reweighting</h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang*</span>, Rui Pan*, Hanning Zhang*, Xingyuan Pan*, Minrui Xu, Jipeng Zhang, Renjie Pi, Xiaoyu Wang, Tong Zhang <span class="eq">(*equal contribution)</span></p>
+          </article>
+        </div>
+      </div>
 
-    <ol class="pillars">
-      <li class="pillar reveal" style="--d:0">
-        <span class="pillar-n" aria-hidden="true">i.</span>
-        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-database"></i></div>
-        <h3>Post-training data &amp; algorithms</h3>
-        <p>What data and objectives actually make models generalize — instruction diversity, SFT-for-RL, data selection &amp; reweighting.</p>
-      </li>
-      <li class="pillar reveal" style="--d:1">
-        <span class="pillar-n" aria-hidden="true">ii.</span>
-        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
-        <h3>RL &amp; reasoning</h3>
-        <p>Offline-to-online reinforcement learning and incentivizing proactive, verifiable reasoning behaviors.</p>
-      </li>
-      <li class="pillar reveal" style="--d:2">
-        <span class="pillar-n" aria-hidden="true">iii.</span>
-        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
-        <h3>Self-improving agents</h3>
-        <p>How agents learn from their own experience — and the failure modes when memory is continually rewritten.</p>
-      </li>
-      <li class="pillar reveal" style="--d:3">
-        <span class="pillar-n" aria-hidden="true">iv.</span>
-        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-flask-vial"></i></div>
-        <h3>AI for scientific discovery</h3>
-        <p>Agents that experiment, form hypotheses, and recover mechanisms — a step toward AI scientists.</p>
-      </li>
-    </ol>
+      <div class="pub-year" id="pubs-2024">
+        <p class="yr">2024</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <h3 class="pub-title"><span class="nw">Only-IF</span>: Revealing the Decisive Effect of Instruction Diversity on Generalization</h3>
+            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Justin Wang, Francois Charton</p>
+          </article>
+          <article class="pub reveal">
+            <h3 class="pub-title">SciCode: A Research Coding Benchmark Curated by Scientists</h3>
+            <p class="pub-authors">Minyang Tian*, Luyu Gao*, <span class="me">Dylan Zhang</span>, Xinan Chen, … (multi-institution collaboration)</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="pub-year" id="pubs-2023">
+        <p class="yr">2023</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <h3 class="pub-title">Making Large Language Models Better Reasoners with <span class="nw">Step-Aware</span> Verifier</h3>
+            <p class="pub-authors">Yifei Li, Zeqi Lin, <span class="me">Dylan Zhang</span>, Qiang Fu, Bei Chen, <span class="nw">Jian-Guang Lou</span>, Weizhu Chen</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="pub-year" id="pubs-2021">
+        <p class="yr">2021</p>
+        <div class="pub-list">
+          <article class="pub reveal">
+            <h3 class="pub-title"><span class="nw">Pre-training</span> <span class="nw">Co-evolutionary</span> Protein Representation via a Pairwise Masked Language Model</h3>
+            <p class="pub-authors">Liang He, <span class="me">Dylan Zhang</span>, Lijun Wu, Huanhuan Xia, Fusong Ju, He Zhang, Siyuan Liu, …, <span class="nw">Tie-Yan Liu</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -433,7 +686,7 @@
 <section id="news" class="section" aria-labelledby="news-title">
   <div class="wrap split">
     <header class="split-aside sec-head reveal">
-      <div class="sec-meta"><span class="sec-num" aria-hidden="true">04</span><span class="kicker">Recent news</span></div>
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">06</span><span class="kicker">Recent news</span></div>
       <h2 class="sec-title" id="news-title">What’s <em>new</em></h2>
       <div class="news-filter" role="group" aria-label="Filter news" hidden>
         <button type="button" class="nf-btn" data-filter="all" aria-pressed="true">All <span class="nf-n"></span></button>
@@ -445,6 +698,13 @@
     </header>
 
     <ol class="news split-body prose">
+      <li class="news-item is-hot reveal" data-cat="paper">
+        <time class="news-date" datetime="2026-12">Dec 2026</time>
+        <div class="news-body">
+          <span class="tag tag-rose">NeurIPS 2026 · Atlanta</span>
+          <p>I’m presenting our papers at <strong>NeurIPS 2026 in Atlanta</strong> (Dec 9–13): two main-conference posters and several workshop papers. <a href="#find-me">See where to find me</a> and come say hi!&nbsp;👋</p>
+        </div>
+      </li>
       <li class="news-item reveal" data-cat="writing">
         <time class="news-date" datetime="2026-12">Dec 2026</time>
         <div class="news-body">
@@ -452,7 +712,7 @@
           <p><a href="/failure-atlas/">When Coding Agents Say Done</a>: eight recorded cases show how agents pass checks while breaking requirements, and what diagnostic benchmarks should measure.</p>
         </div>
       </li>
-      <li class="news-item is-hot reveal" data-cat="paper">
+      <li class="news-item reveal" data-cat="paper">
         <time class="news-date" datetime="2026-09">Sep 2026</time>
         <div class="news-body">
           <span class="tag tag-blue">New paper · Google internship</span>
@@ -463,7 +723,7 @@
         <time class="news-date" datetime="2026-09">Sep 2026</time>
         <div class="news-body">
           <span class="tag tag-rose">NeurIPS 2026 Spotlight</span>
-          <p><strong>Towards a Universal Causal Reasoner</strong> was accepted to NeurIPS 2026 as a <strong>Spotlight</strong>!&nbsp;🎉</p>
+          <p><a href="https://arxiv.org/abs/2605.24873" target="_blank" rel="noopener">Towards a Universal Causal Reasoner</a> was accepted to NeurIPS 2026 as a <strong>Spotlight</strong>!&nbsp;🎉</p>
         </div>
       </li>
       <li class="news-item reveal" data-cat="paper">
@@ -477,7 +737,7 @@
         <time class="news-date" datetime="2026-09">Sep 2026</time>
         <div class="news-body">
           <span class="tag tag-violet">NeurIPS 2026 · Evaluations &amp; Datasets</span>
-          <p><strong>Evaluating Spatiotemporal Reasoning of <span class="nw">Vision-Language</span> Models in Atari Gameplay</strong>, with <strong>Google DeepMind</strong>, was accepted to the NeurIPS 2026 <strong>Evaluations &amp; Datasets Track</strong>!&nbsp;🎉</p>
+          <p><a href="https://arxiv.org/abs/2611.08755" target="_blank" rel="noopener">AtariBench: Evaluating Spatiotemporal Reasoning of <span class="nw">Vision-Language</span> Models in Atari Gameplay</a>, with <strong>Google DeepMind</strong>, was accepted to the NeurIPS 2026 <strong>Evaluations &amp; Datasets Track</strong>!&nbsp;🎉</p>
         </div>
       </li>
       <li class="news-item reveal" data-cat="writing">
@@ -538,11 +798,74 @@
   </div>
 </section>
 
+<!-- ===================== RESEARCH VISION ===================== -->
+<section id="vision" class="section vision" aria-labelledby="vision-title">
+  <div class="vision-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">07</span><h2 class="kicker" id="vision-title">Research vision</h2></div>
+    </header>
+
+    <div class="vision-lede-wrap reveal">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p class="vision-lede">
+        I want language models that don't just <strong>recall</strong> what we know, but help <span class="em">discover what we don't.</span>
+      </p>
+    </div>
+
+    <div class="vision-body reveal">
+      <p>
+        My research is on the <strong>post-training</strong> of language models — the data and algorithms that turn a pretrained model into a capable, reliable reasoner and agent. I work from a data-centric view: much of what looks like a modeling problem is really a question of <em>which</em> experience a model learns from, and <em>how</em>.
+      </p>
+      <p>
+        That lens runs through my work. I've shown that instruction <strong>diversity</strong> — not sheer volume — drives generalization; that the best supervised fine-tuning <strong>prepares a model for reinforcement learning</strong> rather than merely imitating it; and that self-improving agents can quietly <strong>corrupt their own memory</strong> as they accumulate experience. The connecting thread is understanding the mechanisms behind generalization well enough to engineer it.
+      </p>
+      <p>
+        Looking forward, I'm most excited about agents that move from <em>recalling</em> knowledge to <em>discovering</em> it: offline-to-online RL, incentivizing proactive reasoning for knowledge discovery, and foundation-model agents that can be dropped into a novel environment and learn it by experiment. The next frontier for post-training, I believe, is building models that <strong>extend</strong> the frontier of human knowledge — not just compress it.
+      </p>
+    </div>
+
+    <ol class="pillars">
+      <li class="pillar reveal" style="--d:0">
+        <span class="pillar-n" aria-hidden="true">i.</span>
+        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-database"></i></div>
+        <h3>Post-training data &amp; algorithms</h3>
+        <p>What data and objectives actually make models generalize — instruction diversity, SFT-for-RL, data selection &amp; reweighting.</p>
+      </li>
+      <li class="pillar reveal" style="--d:1">
+        <span class="pillar-n" aria-hidden="true">ii.</span>
+        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+        <h3>RL &amp; reasoning</h3>
+        <p>Offline-to-online reinforcement learning and incentivizing proactive, verifiable reasoning behaviors.</p>
+      </li>
+      <li class="pillar reveal" style="--d:2">
+        <span class="pillar-n" aria-hidden="true">iii.</span>
+        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
+        <h3>Self-improving agents</h3>
+        <p>How agents learn from their own experience — and the failure modes when memory is continually rewritten.</p>
+      </li>
+      <li class="pillar reveal" style="--d:3">
+        <span class="pillar-n" aria-hidden="true">iv.</span>
+        <div class="p-ico" aria-hidden="true"><i class="fa-solid fa-flask-vial"></i></div>
+        <h3>AI for scientific discovery</h3>
+        <p>Agents that experiment, form hypotheses, and recover mechanisms — a step toward AI scientists.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH DEMOS ===================== -->
+<section id="research-playground" class="research-playground" aria-label="Research demonstrations">
+  <div class="wrap">
+    <research-demo home><p>See the research demonstrations, or <a href="#writing">explore the project write-ups</a>.</p></research-demo>
+  </div>
+</section>
+
 <!-- ===================== WRITING ===================== -->
 <section id="writing" class="section writing" aria-labelledby="writing-title">
   <div class="wrap">
     <header class="sec-head sec-head--wide reveal">
-      <div class="sec-meta"><span class="sec-num" aria-hidden="true">05</span><span class="kicker">Research notes &amp; interactive write-ups</span></div>
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">08</span><span class="kicker">Research notes &amp; interactive write-ups</span></div>
       <div class="sec-head-row">
         <h2 class="sec-title" id="writing-title">Read my research, <em>the fun way</em></h2>
         <p class="sec-dek">Visual, scrollable research stories and field notes — built to be read in about ten minutes.</p>
@@ -673,119 +996,11 @@
   </div>
 </section>
 
-<!-- ===================== PUBLICATIONS ===================== -->
-<section id="publications" class="section" aria-labelledby="pubs-title">
-  <div class="wrap split">
-    <header class="split-aside sec-head reveal">
-      <div class="sec-meta"><span class="sec-num" aria-hidden="true">06</span><span class="kicker">Selected works</span></div>
-      <h2 class="sec-title" id="pubs-title">Publications</h2>
-      <p class="sec-dek prose">Newest first. More on <a href="https://scholar.google.com/citations?hl=en&amp;user=bqrq-HUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
-      <nav class="jump jump--years" aria-label="Publications by year">
-        <a href="#pubs-2026">2026<span class="jump-arr" aria-hidden="true">↓</span></a>
-        <a href="#pubs-2025">2025<span class="jump-arr" aria-hidden="true">↓</span></a>
-        <a href="#pubs-2024">2024<span class="jump-arr" aria-hidden="true">↓</span></a>
-        <a href="#pubs-2023">2023<span class="jump-arr" aria-hidden="true">↓</span></a>
-        <a href="#pubs-2021">2021<span class="jump-arr" aria-hidden="true">↓</span></a>
-      </nav>
-    </header>
-
-    <div class="split-body pubs">
-      <div class="pub-year" id="pubs-2026">
-        <p class="yr">2026</p>
-        <div class="pub-list">
-          <article class="pub reveal">
-            <div class="pub-badges">
-              <span class="badge badge-pre">Preprint</span>
-              <a class="badge badge-writeup" href="/causal-lab-benchmark/">Interactive write-up ↗</a>
-            </div>
-            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2605.26029" target="_blank" rel="noopener">CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists</a></h3>
-            <p class="pub-authors">Junlin Yang*, <span class="me">Dylan Zhang*</span>, Xiangchen Song, Qirun Dai, Xiao Liu, Yuen Chen, Aniket Vashishtha, Jing Shi, Chenhao Tan, Hao Peng <span class="eq">(*equal contribution, project leads)</span></p>
-          </article>
-          <article class="pub reveal">
-            <div class="pub-badges">
-              <span class="badge badge-venue">NeurIPS 2026</span>
-              <a class="badge badge-writeup" href="/faulty-memory/">Interactive write-up ↗</a>
-            </div>
-            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2605.12978" target="_blank" rel="noopener">Useful Memories Become Faulty When Continuously Updated by LLMs</a></h3>
-            <p class="pub-authors"><span class="me">Dylan Zhang</span>, et al.</p>
-          </article>
-          <article class="pub reveal">
-            <div class="pub-badges"><span class="badge badge-venue">ICML 2026</span></div>
-            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2602.01058" target="_blank" rel="noopener">Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</a></h3>
-            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Yufeng Xu, Haojin Wang, Qingzhi Chen, Hao Peng</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="pub-year" id="pubs-2025">
-        <p class="yr">2025</p>
-        <div class="pub-list">
-          <article class="pub reveal">
-            <div class="pub-badges"><span class="badge badge-spot"><i class="fa-solid fa-star" aria-hidden="true"></i> NeurIPS 2025 · Spotlight</span></div>
-            <h3 class="pub-title"><a href="https://dylanzsz.github.io/GRAPE" target="_blank" rel="noopener">GRAPE</a></h3>
-            <p class="pub-authors"><span class="me">Dylan Zhang</span>, et al.</p>
-          </article>
-          <article class="pub reveal">
-            <h3 class="pub-title">The Best <span class="nw">Instruction-Tuning</span> Data are Those That Fit</h3>
-            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Qirun Dai, Hao Peng</p>
-          </article>
-          <article class="pub reveal">
-            <h3 class="pub-title">Improving <span class="nw">Influence-based</span> Instruction Tuning Data Selection for Balanced Learning of Diverse Capabilities</h3>
-            <p class="pub-authors">Qirun Dai, <span class="me">Dylan Zhang</span>, Jiaqi W. Ma, Hao Peng</p>
-          </article>
-          <article class="pub reveal">
-            <h3 class="pub-title"><span class="nw">Entropy-Regularized</span> Process Reward Model</h3>
-            <p class="pub-authors">Hanning Zhang*, Pengcheng Wang*, Shizhe Diao*, Yong Lin, Rui Pan, <span class="me">Dylan Zhang</span>, Pavlo Molchanov, Tong Zhang</p>
-          </article>
-          <article class="pub reveal">
-            <h3 class="pub-title">ScaleBiO: Scalable Bilevel Optimization for LLM Data Reweighting</h3>
-            <p class="pub-authors"><span class="me">Dylan Zhang*</span>, Rui Pan*, Hanning Zhang*, Xingyuan Pan*, Minrui Xu, Jipeng Zhang, Renjie Pi, Xiaoyu Wang, Tong Zhang <span class="eq">(*equal contribution)</span></p>
-          </article>
-        </div>
-      </div>
-
-      <div class="pub-year" id="pubs-2024">
-        <p class="yr">2024</p>
-        <div class="pub-list">
-          <article class="pub reveal">
-            <h3 class="pub-title"><span class="nw">Only-IF</span>: Revealing the Decisive Effect of Instruction Diversity on Generalization</h3>
-            <p class="pub-authors"><span class="me">Dylan Zhang</span>, Justin Wang, Francois Charton</p>
-          </article>
-          <article class="pub reveal">
-            <h3 class="pub-title">SciCode: A Research Coding Benchmark Curated by Scientists</h3>
-            <p class="pub-authors">Minyang Tian*, Luyu Gao*, <span class="me">Dylan Zhang</span>, Xinan Chen, … (multi-institution collaboration)</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="pub-year" id="pubs-2023">
-        <p class="yr">2023</p>
-        <div class="pub-list">
-          <article class="pub reveal">
-            <h3 class="pub-title">Making Large Language Models Better Reasoners with <span class="nw">Step-Aware</span> Verifier</h3>
-            <p class="pub-authors">Yifei Li, Zeqi Lin, <span class="me">Dylan Zhang</span>, Qiang Fu, Bei Chen, <span class="nw">Jian-Guang Lou</span>, Weizhu Chen</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="pub-year" id="pubs-2021">
-        <p class="yr">2021</p>
-        <div class="pub-list">
-          <article class="pub reveal">
-            <h3 class="pub-title"><span class="nw">Pre-training</span> <span class="nw">Co-evolutionary</span> Protein Representation via a Pairwise Masked Language Model</h3>
-            <p class="pub-authors">Liang He, <span class="me">Dylan Zhang</span>, Lijun Wu, Huanhuan Xia, Fusong Ju, He Zhang, Siyuan Liu, …, <span class="nw">Tie-Yan Liu</span></p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== COLLABORATORS ===================== -->
 <section id="people" class="section people" aria-labelledby="people-title">
   <div class="wrap">
     <header class="sec-head reveal">
-      <div class="sec-meta"><span class="sec-num" aria-hidden="true">07</span><span class="kicker">Collaborators</span></div>
+      <div class="sec-meta"><span class="sec-num" aria-hidden="true">09</span><span class="kicker">Collaborators</span></div>
       <h2 class="sec-title sec-title--standfirst" id="people-title">I am particularly grateful for the experience working with and learning from junior collaborators:</h2>
       <p class="people-intro">Research is a team effort. I’ve been fortunate to learn from and build alongside these collaborators.</p>
     </header>
@@ -848,7 +1063,7 @@
 <footer id="contact" class="footer" aria-labelledby="contact-title">
   <div class="footer-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="sec-meta"><span class="sec-num" aria-hidden="true">08</span><span class="kicker">Contact</span></div>
+    <div class="sec-meta"><span class="sec-num" aria-hidden="true">10</span><span class="kicker">Contact</span></div>
     <div class="footer-grid">
       <div class="footer-main">
         <h2 class="footer-title" id="contact-title">Let’s <em>talk.</em></h2>
@@ -869,12 +1084,15 @@
       </div>
       <nav class="footer-col footer-nav" aria-label="Footer">
         <h3>Navigate</h3>
+        <a href="#new-research">New research</a>
+        <a href="#neurips">NeurIPS 2026 · Atlanta</a>
         <a href="#highlights">Highlights</a>
         <a href="#experience">Experience</a>
-        <a href="#vision">Research vision</a>
-        <a href="#news">News</a>
-        <a href="#writing">Write-ups</a>
         <a href="#publications">Publications</a>
+        <a href="#news">News</a>
+        <a href="#vision">Research vision</a>
+        <a href="#research-playground">Research demos</a>
+        <a href="#writing">Write-ups</a>
         <a href="#people">People</a>
       </nav>
       <div class="footer-col footer-off">
@@ -893,7 +1111,7 @@
   </div>
 </footer>
 
-<script src="home.js" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="home.js?v=20261209" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
 
