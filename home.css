@@ -1755,3 +1755,80 @@ a.meet-item .meet-v { color: var(--accent); }
 .lead-card:hover .lead-link:hover .arr { transform: translateX(5px); }
 a.hero-meet-note { margin-left: 2px; font-weight: 500; }
 .pub-aka { font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+
+/* ---------------------------------------------------------- floating note: looking for full-time roles
+   A yellow sticky note pinned to the bottom-right corner. With JavaScript it floats, can be folded
+   into a small bubble and reopened; without JavaScript it sits in the page flow above the footer. */
+.hire-note { --note: #ffe884; --note-2: #ffd95a; --note-ink: #2b2110; --note-ink-2: #5a4a26; }
+.hire-card {
+  position: relative; width: min(100% - 2 * var(--gutter), 340px); margin: 0 auto 56px;
+  padding: 26px 22px 18px; border-radius: 3px 3px 18px 3px;
+  background: linear-gradient(170deg, var(--note) 0%, var(--note-2) 100%); color: var(--note-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 18px 30px -14px rgba(60, 40, 0, .45), 0 2px 6px rgba(60, 40, 0, .18);
+  rotate: -2.5deg; text-align: center;
+}
+.hire-tape {
+  position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; translate: -50% 0; rotate: 2deg;
+  background: rgba(255, 255, 255, .55); border: 1px solid rgba(120, 100, 40, .16);
+  box-shadow: 0 1px 2px rgba(60, 40, 0, .12);
+}
+.hire-face { font-size: 44px; line-height: 1; margin-bottom: 8px; }
+.hire-hands { display: block; font-size: 20px; margin-top: 2px; letter-spacing: 2px; }
+.hire-title { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.hire-title span { display: inline-block; margin-top: 2px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--note-ink-2); }
+.hire-text { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--note-ink); }
+.hire-text strong { font-weight: 700; background: linear-gradient(transparent 58%, rgba(255, 120, 80, .38) 58%); padding: 0 2px; }
+.hire-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.hire-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; color: var(--note-ink); border: 1.5px solid var(--note-ink);
+  transition: background-color .2s ease, color .2s ease, translate .25s var(--ease-out);
+}
+.hire-btn .i-x { width: 12px; height: 12px; }
+.hire-btn--main { background: var(--note-ink); color: var(--note); }
+.hire-btn:hover { translate: 0 -2px; background: var(--note-ink); color: var(--note); }
+.hire-btn--main:hover { background: #5b26c9; border-color: #5b26c9; color: #fff; }
+.hire-ps { margin-top: 12px; font-size: 12.5px; color: var(--note-ink-2); }
+.hire-note :focus-visible { outline-color: var(--note-ink); }
+.hire-close {
+  position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--note-ink-2); font-size: 24px; line-height: 1; cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, rotate .3s var(--ease-out);
+}
+.hire-close:hover { background: rgba(60, 40, 0, .12); color: var(--note-ink); rotate: 90deg; }
+.hire-close[hidden], .hire-bubble[hidden] { display: none; }
+.hire-bubble {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 12px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(170deg, var(--note) 0%, var(--note-2) 100%); color: var(--note-ink);
+  font: 700 15px/1 var(--sans);
+  box-shadow: 0 12px 22px -10px rgba(60, 40, 0, .55), 0 2px 6px rgba(60, 40, 0, .2);
+  transition: translate .25s var(--ease-out), rotate .25s var(--ease-out);
+}
+.hire-bubble:hover { translate: 0 -3px; rotate: -3deg; }
+.hire-bubble-face { font-size: 26px; line-height: 1; }
+
+/* floating behaviour (JavaScript only) */
+.js .hire-note {
+  position: fixed; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px); z-index: 50;
+  display: flex; flex-direction: column; align-items: flex-end;
+  opacity: 0; translate: 0 24px; pointer-events: none;
+  transition: opacity .5s ease, translate .7s var(--ease-out);
+}
+.js .hire-note.is-ready { opacity: 1; translate: 0 0; pointer-events: auto; }
+.js .hire-card { width: 276px; margin: 0; transform-origin: 100% 100%; animation: hire-bob 5s ease-in-out infinite; }
+.js .hire-note:hover .hire-card, .js .hire-note:focus-within .hire-card { animation-play-state: paused; }
+.js .hire-note.is-min .hire-card { display: none; }
+.js .hire-note:not(.is-min) .hire-bubble { display: none; }
+.js .hire-note.is-min .hire-bubble-face { display: inline-block; animation: hire-wiggle 3.2s ease-in-out infinite; }
+.menu-open .hire-note { visibility: hidden; }
+@keyframes hire-bob { 0%, 100% { translate: 0 0; rotate: -2.5deg; } 50% { translate: 0 -6px; rotate: -1.2deg; } }
+@keyframes hire-wiggle { 0%, 70%, 100% { rotate: 0deg; } 76% { rotate: -14deg; } 84% { rotate: 12deg; } 92% { rotate: -6deg; } }
+@media (max-width: 700px) {
+  .js .hire-card { width: min(276px, calc(100vw - 24px)); padding: 22px 18px 14px; }
+  .hire-face { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hire-card, .js .hire-note.is-min .hire-bubble-face { animation: none !important; }
+}
+@media print { .hire-note { display: none !important; } }

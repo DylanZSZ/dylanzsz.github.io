@@ -416,5 +416,30 @@
       });
     });
   }
+
+  // ---------------------------------------------------------------- floating "hire me" note
+  // Open by default on wide screens, folded into a bubble on phones; the choice is kept for the visit.
+  var hire = document.getElementById('hire-note');
+  if (hire) {
+    var hireBubble = hire.querySelector('.hire-bubble');
+    var hireClose = hire.querySelector('.hire-close');
+    var HIRE_KEY = 'dz-hire-note';
+    var saved = null;
+    try { saved = sessionStorage.getItem(HIRE_KEY); } catch (e) { /* storage unavailable: use the default */ }
+    var setHire = function (min, remember, moveFocus) {
+      hire.classList.toggle('is-min', min);
+      if (hireBubble) hireBubble.setAttribute('aria-expanded', String(!min));
+      if (remember) { try { sessionStorage.setItem(HIRE_KEY, min ? 'min' : 'open'); } catch (e) { /* not remembered, still works */ } }
+      if (moveFocus) { var t = min ? hireBubble : hireClose; if (t) t.focus(); }
+    };
+    if (hireBubble) { hireBubble.hidden = false; hireBubble.addEventListener('click', function () { setHire(false, true, true); }); }
+    if (hireClose) { hireClose.hidden = false; hireClose.addEventListener('click', function () { setHire(true, true, true); }); }
+    hire.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !hire.classList.contains('is-min')) setHire(true, true, true);
+    });
+    setHire(saved ? saved === 'min' : mq('(max-width: 700px)').matches, false, false);
+    // let the first screen read cleanly, then slide the note in
+    window.setTimeout(function () { hire.classList.add('is-ready'); }, reduceMotion ? 0 : 2200);
+  }
 })();
 
