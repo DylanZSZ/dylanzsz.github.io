@@ -1,4 +1,4 @@
-/* Comment form for agent failures. There is no server: "Post comment on GitHub" opens a
+/* Comment form for agent failures, shown in a pop-up. There is no server: "Post comment on GitHub" opens a
    new issue in the collection repository with the comment filled in, and the visitor
    reviews and submits it there. */
 (() => {
@@ -100,4 +100,39 @@
       form.querySelectorAll('input[name="kind"]').forEach(i => { if ((saved.kinds || []).includes(i.value)) i.checked = true; });
     }
   } catch (e) { /* storage unavailable */ }
+
+  /* ---------- the floating button and the pop-up ---------- */
+  const dialog = document.getElementById('contribute'), fab = document.getElementById('share-fab');
+  if (dialog && fab && typeof dialog.showModal === 'function') {
+    const open = () => { if (!dialog.open) { dialog.showModal(); document.documentElement.classList.add('share-open'); } };
+    fab.hidden = false;
+    // Park the button while another share link is on screen, so two prompts never compete.
+    const prompts = document.querySelectorAll('.hero-share, .atl-closing-share a'), onScreen = new Set();
+    if (prompts.length && 'IntersectionObserver' in window) {
+      prompts.forEach(p => { const r = p.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) onScreen.add(p); });
+      fab.classList.toggle('is-parked', onScreen.size > 0);
+      const watch = new IntersectionObserver(es => {
+        es.forEach(e => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+        fab.classList.toggle('is-parked', onScreen.size > 0);
+      });
+      prompts.forEach(p => watch.observe(p));
+    }
+    // A saved draft changes the label, so a returning visitor can find it again.
+    const markDraft = () => {
+      const has = what.value.trim().length > 0;
+      fab.classList.toggle('has-draft', has);
+      fab.querySelector('.share-fab-text').textContent = has ? 'Continue your comment' : 'Share a failure';
+    };
+    markDraft(); form.addEventListener('input', markDraft);
+    fab.addEventListener('click', open);
+    document.querySelectorAll('[data-open-share]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
+    document.getElementById('share-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });   // a click on the backdrop
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('share-open');
+      if (location.hash === '#contribute') history.replaceState(null, '', location.pathname + location.search);
+    });
+    if (location.hash === '#contribute') open();
+    window.addEventListener('hashchange', () => { if (location.hash === '#contribute') open(); });
+  }
 })();
